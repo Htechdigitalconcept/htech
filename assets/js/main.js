@@ -762,3 +762,22 @@
   if (mq.addEventListener) mq.addEventListener('change', measure);
   measure();
 })();
+
+
+/* Hero: generated website-build scene (scale to fit, pause off-screen, depth on pointer) */
+(function () {
+  var st = document.querySelector('[data-stage]');
+  if (!st) return;
+  var view = st.querySelector('.bwin__view');
+  function fit() { if (view) st.style.setProperty('--k', (view.clientWidth / 520).toFixed(4)); }
+  fit();
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(view); else window.addEventListener('resize', fit);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { st.classList.toggle('is-paused', !e[0].isIntersecting); }, { threshold: .15 }).observe(st);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) st.classList.add('is-paused'); });
+  var hero = document.querySelector('.hero'), raf = 0;
+  var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (hero && !rm && window.matchMedia('(pointer: fine)').matches) hero.addEventListener('pointermove', function (e) {
+    var px = e.clientX / window.innerWidth - .5, py = e.clientY / window.innerHeight - .5;
+    if (!raf) raf = requestAnimationFrame(function () { raf = 0; st.style.setProperty('--px', px.toFixed(3)); st.style.setProperty('--py', py.toFixed(3)); });
+  }, { passive: true });
+})();

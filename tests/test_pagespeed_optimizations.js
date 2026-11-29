@@ -16,10 +16,7 @@ for (const file of ['index.html', 'portfolio.html']) {
   assert(html.includes('esko-built-by-the-cult-800.webp 800w'), `${file} should serve responsive secondary card images.`);
 }
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-assert(home.includes('data-main-srcset="images/esko-wheels-showcase-800.webp 800w'), 'Homepage featured image should have responsive sources.');
-assert(home.includes('data-main-srcset="images/perfect-moment-home-800.webp 800w'), 'Alternate featured image should have responsive sources.');
-assert(home.includes('<source data-hero-main-source media="(max-width: 900px)"'), 'Homepage hero should serve a compact mobile picture source before JavaScript runs.');
-assert(fs.readFileSync(path.join(root, 'assets/js/main.js'), 'utf8').includes('heroMainImage.srcset = button.dataset.mainSrcset'), 'Featured project switching should update responsive sources with the image.');
+assert(!home.includes('data-hero-main'), 'Homepage hero should not eagerly load the removed full-size showcase screenshots.');
 for (const file of ['index.html', 'contact.html']) {
   const html = fs.readFileSync(path.join(root, file), 'utf8');
   assert(html.includes('assets/js/reviews-widget.js'), `${file} should defer the review widget until needed.`);
