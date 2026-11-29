@@ -1170,3 +1170,9 @@ body.gallery-open{overflow:hidden}
 .k8{animation-name:k8}@keyframes k8{0%,65%{width:0}71%,92%{width:41ch}95%,100%{width:0}}
 .k9{animation-name:k9}@keyframes k9{0%,73%{width:0}79%,92%{width:31ch}95%,100%{width:0}}
 @media(prefers-reduced-motion:reduce){.cl{animation:none!important;width:auto}}
+
+/* Hero visual: keep the whole animation within 80vh */
+.stage{width:min(100%,max(300px,calc((80vh - 300px) * 1.4545)));margin-left:auto;margin-right:auto}
+.stage__steps{margin-top:14px}
+.codepane__body{font-size:clamp(9px,2.2vw,10.5px);line-height:1.55;min-height:calc(9 * 1.55em + 22px)}
+@media(max-height:640px){.stage__steps{display:none}}
