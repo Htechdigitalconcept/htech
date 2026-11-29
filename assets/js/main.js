@@ -19,6 +19,7 @@
   if (heroShowcase) {
     var projectButtons = Array.prototype.slice.call(heroShowcase.querySelectorAll('[data-hero-project]'));
     var heroMainImage = heroShowcase.querySelector('[data-hero-main]');
+    var heroMainSource = heroShowcase.querySelector('[data-hero-main-source]');
     var heroMiniImage = heroShowcase.querySelector('[data-hero-mini]');
     var heroCaption = heroShowcase.querySelector('[data-hero-caption]');
     projectButtons.forEach(function (button) {
@@ -31,6 +32,13 @@
         heroMainImage.classList.add('is-changing');
         heroMiniImage.classList.add('is-changing');
         heroMainImage.src = button.dataset.mainSrc;
+        if (button.dataset.mainSrcset) {
+          heroMainImage.srcset = button.dataset.mainSrcset;
+          if (heroMainSource) heroMainSource.srcset = button.dataset.mainSrcset;
+        } else {
+          heroMainImage.removeAttribute('srcset');
+          if (heroMainSource) heroMainSource.removeAttribute('srcset');
+        }
         heroMainImage.alt = button.dataset.mainAlt;
         heroMainImage.width = Number(button.dataset.mainWidth) || 1500;
         heroMainImage.height = Number(button.dataset.mainHeight) || 1000;
@@ -51,8 +59,22 @@
   if (heroFinePointer && !reduced) {
     heroSurfaces.forEach(function (surface) {
       var activeTarget = null;
+      var rect = null;
+      var rectRefreshScheduled = false;
+      function refreshRect() {
+        rect = surface.getBoundingClientRect();
+        rectRefreshScheduled = false;
+      }
+      function scheduleRectRefresh() {
+        if (rectRefreshScheduled) return;
+        rectRefreshScheduled = true;
+        window.requestAnimationFrame(refreshRect);
+      }
+      surface.addEventListener('pointerenter', refreshRect);
+      window.addEventListener('resize', scheduleRectRefresh, { passive: true });
+      window.addEventListener('scroll', scheduleRectRefresh, { passive: true });
       surface.addEventListener('pointermove', function (event) {
-        var rect = surface.getBoundingClientRect();
+        if (!rect) refreshRect();
         var x = (event.clientX - rect.left) / rect.width;
         var y = (event.clientY - rect.top) / rect.height;
         surface.style.setProperty('--hero-x', (event.clientX - rect.left) + 'px');
@@ -81,8 +103,23 @@
     });
   }
   if (heroShowcase && heroFinePointer && !reduced) {
+    var showcaseRect = null;
+    var showcaseRectRefreshScheduled = false;
+    function refreshShowcaseRect() {
+      showcaseRect = heroShowcase.getBoundingClientRect();
+      showcaseRectRefreshScheduled = false;
+    }
+    function scheduleShowcaseRectRefresh() {
+      if (showcaseRectRefreshScheduled) return;
+      showcaseRectRefreshScheduled = true;
+      window.requestAnimationFrame(refreshShowcaseRect);
+    }
+    heroShowcase.addEventListener('pointerenter', refreshShowcaseRect);
+    window.addEventListener('resize', scheduleShowcaseRectRefresh, { passive: true });
+    window.addEventListener('scroll', scheduleShowcaseRectRefresh, { passive: true });
     heroShowcase.addEventListener('pointermove', function (event) {
-      var rect = heroShowcase.getBoundingClientRect();
+      if (!showcaseRect) refreshShowcaseRect();
+      var rect = showcaseRect;
       var x = (event.clientX - rect.left) / rect.width - .5;
       var y = (event.clientY - rect.top) / rect.height - .5;
       heroShowcase.style.setProperty('--tilt-x', (x * 5) + 'deg');
@@ -230,6 +267,10 @@
       if (!thumbs.length) return;
       current = (index + thumbs.length) % thumbs.length;
       var data = imageData(current);
+      var thumbTarget = null;
+      if (scrollThumb !== false && thumbStrip) {
+        thumbTarget = thumbs[current].offsetLeft - (thumbStrip.clientWidth - thumbs[current].offsetWidth) / 2;
+      }
 
       stageImage.src = data.src;
       stageImage.alt = data.alt;
@@ -246,12 +287,11 @@
 
       if (!lightbox.hidden) updateLightbox();
 
-      if (scrollThumb !== false && thumbStrip) {
-        var target = thumbs[current].offsetLeft - (thumbStrip.clientWidth - thumbs[current].offsetWidth) / 2;
+      if (thumbTarget !== null) {
         if (thumbStrip.scrollTo) {
-          thumbStrip.scrollTo({ left: target, behavior: reduced ? 'auto' : 'smooth' });
+          thumbStrip.scrollTo({ left: thumbTarget, behavior: reduced ? 'auto' : 'smooth' });
         } else {
-          thumbStrip.scrollLeft = target;
+          thumbStrip.scrollLeft = thumbTarget;
         }
       }
 

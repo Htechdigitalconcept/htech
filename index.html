@@ -10,9 +10,8 @@
 <meta property="og:description" content="Website design, WordPress, custom web apps, chatbots and Telegram bots, built by one developer from design to deployment.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" sizes="96x96" href="images/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <noscript><style>.reveal,.proof__item{opacity:1!important;transform:none!important}.proof__item::before,.proof__item::after{transform:scaleX(1)!important}.nav{display:flex}.menu-toggle{display:none}.nav-panel{display:none}</style></noscript>
 <script src="assets/js/main.js" defer></script>
@@ -25,7 +24,7 @@
 <header class="site-header" id="site-header">
   <div class="wrap site-header__inner">
     <a class="brand" href="index.html" aria-label="Htech Digital Concepts — home">
-      <span class="brand__logo"><img src="images/htech-logo.webp" alt="Htech Digital Concepts" width="2048" height="682"></span>
+      <span class="brand__logo"><img src="images/htech-logo.webp" alt="Htech Digital Concepts" width="416" height="139"></span>
     </a>
     <nav class="nav" aria-label="Main navigation">
       <a class="nav__link is-active" href="index.html" aria-current="page">Home</a>
@@ -76,12 +75,15 @@
       </div>
       <div class="showcase reveal d-200" data-hero-showcase>
         <div class="showcase__tabs" role="group" aria-label="Choose a featured project">
-          <button class="showcase__tab is-active" type="button" data-hero-project aria-pressed="true" data-title="ESKO Wheels" data-main-src="images/esko-wheels-showcase.webp" data-mini-src="images/esko-wheels-tablet.webp" data-main-width="1500" data-main-height="1000" data-mini-width="640" data-mini-height="888" data-main-alt="ESKO Wheels e-commerce website shown on laptop and phone" data-mini-alt="ESKO Wheels website shown on a tablet">ESKO Wheels <span aria-hidden="true">↗</span></button>
-          <button class="showcase__tab" type="button" data-hero-project aria-pressed="false" data-title="Perfect Moment" data-main-src="images/perfect-moment-home.webp" data-mini-src="images/perfect-moment-mobile.webp" data-main-width="1500" data-main-height="862" data-mini-width="698" data-mini-height="1514" data-main-alt="Perfect Moment wedding photography website on laptop" data-mini-alt="Perfect Moment wedding photography website on a smartphone">Perfect Moment <span aria-hidden="true">↗</span></button>
+          <button class="showcase__tab is-active" type="button" data-hero-project aria-pressed="true" data-title="ESKO Wheels" data-main-src="images/esko-wheels-showcase.webp" data-main-srcset="images/esko-wheels-showcase-800.webp 800w, images/esko-wheels-showcase-1200.webp 1200w, images/esko-wheels-showcase.webp 1500w" data-mini-src="images/esko-wheels-tablet.webp" data-main-width="1500" data-main-height="1000" data-mini-width="640" data-mini-height="888" data-main-alt="ESKO Wheels e-commerce website shown on laptop and phone" data-mini-alt="ESKO Wheels website shown on a tablet">ESKO Wheels <span aria-hidden="true">↗</span></button>
+          <button class="showcase__tab" type="button" data-hero-project aria-pressed="false" data-title="Perfect Moment" data-main-src="images/perfect-moment-home.webp" data-main-srcset="images/perfect-moment-home-800.webp 800w, images/perfect-moment-home-1200.webp 1200w, images/perfect-moment-home.webp 1500w" data-mini-src="images/perfect-moment-mobile.webp" data-main-width="1500" data-main-height="862" data-mini-width="698" data-mini-height="1514" data-main-alt="Perfect Moment wedding photography website on laptop" data-mini-alt="Perfect Moment wedding photography website on a smartphone">Perfect Moment <span aria-hidden="true">↗</span></button>
         </div>
         <div class="showcase__progress" aria-hidden="true"><i data-hero-progress></i></div>
         <div class="showcase__main">
-          <img data-hero-main src="images/esko-wheels-showcase.webp" alt="ESKO Wheels e-commerce website shown on laptop and phone" width="1500" height="1000" fetchpriority="high">
+          <picture>
+            <source data-hero-main-source media="(max-width: 900px)" sizes="calc(100vw - 40px)" srcset="images/esko-wheels-showcase-800.webp 800w, images/esko-wheels-showcase-1200.webp 1200w, images/esko-wheels-showcase.webp 1500w">
+            <img data-hero-main src="images/esko-wheels-showcase-800.webp" srcset="images/esko-wheels-showcase-800.webp 800w, images/esko-wheels-showcase-1200.webp 1200w, images/esko-wheels-showcase.webp 1500w" sizes="min(50vw, 600px)" alt="ESKO Wheels e-commerce website shown on laptop and phone" width="1500" height="1000" fetchpriority="high">
+          </picture>
         </div>
         <div class="showcase__mini">
           <img data-hero-mini src="images/esko-wheels-tablet.webp" alt="ESKO Wheels website shown on a tablet" width="640" height="888" loading="lazy">
@@ -125,7 +127,7 @@
       </div>
       <div class="reviews__widget" role="region" aria-label="Google Business Profile reviews">
         <div class="ti-widget" data-widget-id="dc5030c86a4d6478c7665f3e9f8"></div>
-        <script defer async src="https://cdn.trustindex.io/loader.js?dc5030c86a4d6478c7665f3e9f8"></script>
+        <script src="assets/js/reviews-widget.js" defer></script>
       </div>
     </div>
   </section>
@@ -147,8 +149,8 @@
           <article class="portfolio-card" data-cat="design">
           <a class="portfolio-card__link" href="projects/esko-wheels.html" aria-label="Open overview: ESKO Wheels" data-project-open data-project-title="ESKO Wheels" data-project-category="Automotive · E-commerce website" data-project-summary="A product-led website for a custom wheel brand, designed to make the range easy to explore and the quote request impossible to miss." data-project-services="WordPress|e-commerce UI/UX|responsive design" data-project-image="images/esko-wheels-showcase.webp" data-project-page="projects/esko-wheels.html">
             <div class="portfolio-card__media"><span class="portfolio-card__tag portfolio-card__tag--design">Website design</span>
-              <img class="portfolio-card__img portfolio-card__img--first" src="images/esko-wheels-showcase.webp" alt="ESKO Wheels website shown on a laptop and phone" width="1500" height="1000" loading="lazy" decoding="async">
-              <img class="portfolio-card__img portfolio-card__img--second" src="images/esko/esko-built-by-the-cult.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <img class="portfolio-card__img portfolio-card__img--first" src="images/esko-wheels-showcase.webp" srcset="images/esko-wheels-showcase-800.webp 800w, images/esko-wheels-showcase-1200.webp 1200w, images/esko-wheels-showcase.webp 1500w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 900px) calc(50vw - 30px), 440px" alt="ESKO Wheels website shown on a laptop and phone" width="1500" height="1000" loading="lazy" decoding="async">
+              <img class="portfolio-card__img portfolio-card__img--second" src="images/esko/esko-built-by-the-cult.webp" srcset="images/esko/esko-built-by-the-cult-800.webp 800w, images/esko/esko-built-by-the-cult-1200.webp 1200w, images/esko/esko-built-by-the-cult.webp 1600w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 900px) calc(50vw - 30px), 440px" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <span class="portfolio-card__hint" aria-hidden="true">Another screen</span>
             </div>
             <div class="portfolio-card__body">
@@ -292,11 +294,24 @@
       <p class="project-dialog__summary" data-dialog-summary></p>
       <ul class="meta-list" data-dialog-services></ul>
       <div class="project-dialog__actions">
+        <button class="btn btn--yellow" type="button" data-dialog-live-preview><span data-preview-action-label>Preview project</span> <span class="btn__arrow" aria-hidden="true">↗</span></button>
         <a class="btn btn--blue" href="portfolio.html" data-dialog-page>View full project page <span class="btn__arrow" aria-hidden="true">→</span></a>
         <a class="text-link" href="contact.html">Start a similar project <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
+  <section class="project-dialog__live" data-dialog-live hidden aria-label="Project preview">
+    <div class="project-dialog__live-head">
+      <div><span class="eyebrow" data-preview-eyebrow>Project preview</span><h2 data-live-title></h2></div>
+      <div class="project-dialog__live-controls">
+        <button class="text-link" type="button" data-live-back><span aria-hidden="true">←</span> Project overview</button>
+        <a class="btn btn--yellow" href="#" target="_blank" rel="noopener noreferrer" data-live-open><span data-preview-open-label>Open project page</span> <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        <button class="project-dialog__close" type="button" data-dialog-close aria-label="Close live preview">&times;</button>
+      </div>
+    </div>
+    <p class="project-dialog__live-note" role="status" data-preview-note></p>
+    <div class="project-dialog__frame"><iframe title="Live website preview" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" data-live-frame></iframe></div>
+  </section>
 </dialog>
 
 
@@ -305,7 +320,7 @@
     <div class="footer__grid">
       <div>
         <a class="brand" href="index.html" aria-label="Htech Digital Concepts — home">
-          <span class="brand__logo"><img src="images/htech-logo.webp" alt="Htech Digital Concepts" width="2048" height="682" loading="lazy"></span>
+          <span class="brand__logo"><img src="images/htech-logo.webp" alt="Htech Digital Concepts" width="416" height="139" loading="lazy"></span>
         </a>
         <p class="footer__about">Website design and WordPress development for businesses that want a professional site built around clear goals, strong usability and a better path to enquiry.</p>
       </div>
