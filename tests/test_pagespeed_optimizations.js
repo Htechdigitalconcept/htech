@@ -17,6 +17,17 @@ for (const file of ['index.html', 'portfolio.html']) {
 }
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 assert(!home.includes('data-hero-main'), 'Homepage hero should not eagerly load the removed full-size showcase screenshots.');
+const heroStart = home.indexOf('<section class="hero"');
+const heroEnd = home.indexOf('</section>', heroStart);
+const hero = home.slice(heroStart, heroEnd);
+assert(!hero.includes('Start a project'), 'Remove the repeated Start a project CTA from the homepage hero.');
+assert(hero.includes('View my work'), 'Keep the homepage hero work-navigation CTA.');
+for (const file of ['index.html', 'about.html']) {
+  const html = fs.readFileSync(path.join(root, file), 'utf8');
+  assert(html.includes('src="images/ademola-home.webp"'), `${file} should use the supplied portrait.`);
+  assert(html.includes('width="1254" height="1254"'), `${file} should declare the supplied portrait dimensions.`);
+}
+assert(fs.readFileSync(path.join(root, 'assets/css/style.css'), 'utf8').includes('.portrait-frame--full img{object-fit:contain'), 'Supplied portrait should display fully without cropping.');
 for (const file of ['index.html', 'contact.html']) {
   const html = fs.readFileSync(path.join(root, file), 'utf8');
   assert(html.includes('assets/js/reviews-widget.js'), `${file} should defer the review widget until needed.`);
