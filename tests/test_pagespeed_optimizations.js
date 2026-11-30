@@ -21,7 +21,7 @@ const heroStart = home.indexOf('<section class="hero"');
 const heroEnd = home.indexOf('</section>', heroStart);
 const hero = home.slice(heroStart, heroEnd);
 assert(!hero.includes('Start a project'), 'Remove the repeated Start a project CTA from the homepage hero.');
-assert(hero.includes('View my work'), 'Keep the homepage hero work-navigation CTA.');
+assert(hero.includes('See what I can build'), 'Keep the homepage hero work-navigation CTA.');
 for (const file of ['index.html', 'about.html']) {
   const html = fs.readFileSync(path.join(root, file), 'utf8');
   assert(html.includes('src="images/ademola-home.webp"'), `${file} should use the supplied portrait.`);
