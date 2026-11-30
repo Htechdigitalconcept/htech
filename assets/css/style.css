@@ -1159,3 +1159,17 @@ body.gallery-open{overflow:hidden}
 @keyframes st3{0%,72%{background:rgba(255,255,255,.04);color:#DDE8FA;border-color:rgba(255,255,255,.22)}74%,96%{background:#FFD43B;color:#0B1F3A;border-color:#FFD43B}98%,100%{background:rgba(255,255,255,.04);color:#DDE8FA;border-color:rgba(255,255,255,.22)}}
 .stage.is-paused *,.stage.is-paused *::before,.stage.is-paused *::after{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.scene *,.scene::after,.stage__steps span{animation:none!important}.scene::after,.sc-wire,.sc-cur{display:none}.sc-fill{transform:none}.sc-h{clip-path:none}.sc-p{transform:none}.sc-btn{opacity:1;border-color:transparent;color:#0B1F3A;border-radius:4px}.sc-btn__fill{transform:none}.sc-card,.sc-phone,.sc-chat{opacity:1;transform:none}.st3{background:#FFD43B;color:#0B1F3A}}
+
+/* Hero body copy */
+.hero__lede--2{margin-top:14px}
+.hero__proof{margin:18px 0 0;font:600 14px/1.5 var(--head);letter-spacing:.02em;color:var(--yellow)}
+
+/* Hero: fit one screen with the longer body copy */
+.hero{padding:clamp(104px,9vw,124px) 0 clamp(40px,4vw,56px);min-height:100svh;display:grid;align-content:center}
+.hero h1{font-size:clamp(42px,5.4vw,78px);margin:20px 0 22px}
+.hero__lede{font-size:clamp(16px,1.2vw,18px);line-height:1.65}
+.hero__lede--2{margin-top:10px}
+.hero__proof{margin-top:14px}
+.hero__actions{margin-top:28px}
+.hero{padding:clamp(96px,13vh,124px) 0 clamp(24px,4vh,56px)}
+.stage__steps i{color:currentColor;opacity:.8}
