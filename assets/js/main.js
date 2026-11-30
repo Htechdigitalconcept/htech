@@ -378,7 +378,7 @@
 
   // Project overview pop-ups. Links remain real page links without JavaScript.
   var dialog = document.getElementById('project-dialog');
-  if (dialog && typeof dialog.showModal === 'function') {
+  if (dialog && typeof dialog.showModal === 'function' && dialog.querySelector('[data-dialog-live-preview]') && dialog.querySelector('[data-live-back]')) {
     var dialogTitle = dialog.querySelector('[data-dialog-title]');
     var dialogCategory = dialog.querySelector('[data-dialog-category]');
     var dialogSummary = dialog.querySelector('[data-dialog-summary]');
