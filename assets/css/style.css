@@ -1173,3 +1173,15 @@ body.gallery-open{overflow:hidden}
 .hero__actions{margin-top:28px}
 .hero{padding:clamp(96px,13vh,124px) 0 clamp(24px,4vh,56px)}
 .stage__steps i{color:currentColor;opacity:.8}
+
+/* Hero: short, scannable copy */
+.hero__lede--lead{max-width:30em;font-size:clamp(17px,1.45vw,21px);line-height:1.55;color:rgba(255,255,255,.92)}
+.hero__needs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.hero__needs li{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.05);font:600 13px/1 var(--head);color:#fff}
+.hero__needs li::before{content:"\2713";color:var(--yellow);font-weight:700}
+.hero__works{margin:14px 0 0;font:500 13px/1.6 var(--body);color:rgba(255,255,255,.62)}.hero__works span{margin-right:6px;font:700 10.5px var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
+.hero__tags{display:flex;gap:18px;align-items:center;margin:0;padding:0 0 0 6px;list-style:none;font:500 13px var(--body);color:rgba(255,255,255,.65)}
+.hero__tags b{color:#fff;font:700 17px var(--head);margin-right:3px}
+.hero__tags li+li{padding-left:18px;border-left:1px solid rgba(255,255,255,.22)}
+.hero{padding-top:clamp(88px,12vh,124px)}
+.hero h1{font-size:clamp(42px,5.2vw,76px)}
