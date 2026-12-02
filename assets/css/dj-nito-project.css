@@ -7,9 +7,14 @@
 .dj-nito-gallery__hero{display:block;overflow:hidden;border:1px solid rgba(23,35,51,.12);background:#151619;box-shadow:0 22px 60px -42px rgba(7,27,51,.45)}
 .dj-nito-gallery__hero img{display:block;width:100%;height:auto;transition:transform .45s ease}
 .dj-nito-gallery__hero:hover img,.dj-nito-gallery__hero:focus-visible img{transform:scale(1.012)}
+.dj-nito-devices{display:grid;grid-template-columns:minmax(0,1fr) 240px;align-items:end;gap:clamp(18px,4vw,56px);margin-top:clamp(28px,4vw,48px);padding:clamp(18px,3vw,38px);overflow:hidden;background:radial-gradient(ellipse at 48% 45%,#24252a 0%,#101114 68%);border:1px solid rgba(23,35,51,.12)}
+.dj-nito-devices figure{min-width:0;text-align:center}
+.dj-nito-devices img{display:block;width:100%;height:auto;margin:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.38))}
+.dj-nito-devices__mobile img{width:min(100%,200px)}
+.dj-nito-devices figcaption{margin-top:10px;color:rgba(255,255,255,.7);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .dj-nito-fullpage{margin-top:20px;border:1px solid rgba(23,35,51,.12);background:#f5f7fa}
 .dj-nito-fullpage summary{padding:16px 20px;color:var(--navy);font-size:13px;font-weight:700;cursor:pointer}
 .dj-nito-fullpage figure{padding:0 20px 20px}
 .dj-nito-fullpage img{display:block;width:min(100%,1000px);height:auto;margin:auto;border:1px solid rgba(23,35,51,.12);box-shadow:0 18px 44px -32px rgba(7,27,51,.55)}
 .dj-nito-fullpage figcaption{margin:10px auto 0;max-width:1000px;color:var(--muted);font-size:11px}
-@media(max-width:700px){.dj-nito-gallery__heading{align-items:flex-start;flex-direction:column}.dj-nito-gallery__heading .text-link{margin:0}.dj-nito-fullpage figure{padding:0 10px 12px}}
+@media(max-width:700px){.dj-nito-gallery__heading{align-items:flex-start;flex-direction:column}.dj-nito-gallery__heading .text-link{margin:0}.dj-nito-devices{grid-template-columns:1fr;gap:12px;padding:12px}.dj-nito-devices__laptop{width:100%;margin-inline:0}.dj-nito-devices__mobile{width:100%;margin-inline:0}.dj-nito-devices__mobile img{width:min(100%,180px)}.dj-nito-fullpage figure{padding:0 10px 12px}}
