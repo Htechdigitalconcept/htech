@@ -246,6 +246,7 @@ ol,ul{padding:0;list-style:none}
 .portfolio-card__media::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(7,27,51,.08),transparent 45%,rgba(7,27,51,.18));opacity:0;transition:opacity .35s ease}
 .portfolio-card__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .42s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .portfolio-card__img--second{opacity:0;transform:translateX(6%) scale(1.04)}
+.portfolio-card__media--dj-nito .portfolio-card__img--second{object-fit:contain;padding:8px;background:radial-gradient(ellipse at 50% 45%,#25262b 0%,#101114 72%)}
 .portfolio-card:hover .portfolio-card__media::after,.portfolio-card:focus-within .portfolio-card__media::after{opacity:1}
 .portfolio-card:hover .portfolio-card__img--first,.portfolio-card:focus-within .portfolio-card__img--first{opacity:0;transform:translateX(-6%) scale(1.04)}
 .portfolio-card:hover .portfolio-card__img--second,.portfolio-card:focus-within .portfolio-card__img--second{opacity:1;transform:translateX(0) scale(1)}
