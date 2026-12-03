@@ -19,4 +19,6 @@ assert(styles.includes('.reviews__slider{overflow:hidden'), 'The review carousel
 const script = fs.readFileSync(path.join(root, 'assets/js/main.js'), 'utf8');
 assert(script.includes('Google reviews: responsive, infinitely looping carousel'), 'The homepage and Contact page should initialize the infinite review carousel.');
 assert(script.includes('Show previous reviews') && script.includes('Show next reviews'), 'The carousel should include accessible navigation controls.');
+assert(script.includes('}, 2800)'), 'The carousel should automatically advance every 2.8 seconds.');
+assert(!script.includes("slider.addEventListener('mouseenter'"), 'The carousel should continue auto-scrolling while the pointer is over it.');
 console.log('Both supplied Google reviews render locally without the expired Trustindex subscription.');
