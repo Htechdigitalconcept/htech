@@ -874,13 +874,11 @@
 
   function startTimer() {
     stopTimer();
-    if (!paused && !reducedMotion.matches && !document.hidden) timer = window.setInterval(function () { advance(1); }, 4500);
+    if (!paused && !reducedMotion.matches && !document.hidden) timer = window.setInterval(function () { advance(1); }, 2800);
   }
 
   previous.addEventListener('click', function () { advance(-1); startTimer(); });
   next.addEventListener('click', function () { advance(1); startTimer(); });
-  slider.addEventListener('mouseenter', function () { paused = true; stopTimer(); });
-  slider.addEventListener('mouseleave', function () { paused = false; startTimer(); });
   slider.addEventListener('focusin', function () { paused = true; stopTimer(); });
   slider.addEventListener('focusout', function (event) {
     if (!slider.contains(event.relatedTarget)) { paused = false; startTimer(); }
