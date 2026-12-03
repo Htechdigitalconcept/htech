@@ -572,11 +572,25 @@ body.gallery-open{overflow:hidden}
   .wedding-gallery__shot figcaption{padding:10px;font-size:10px}
 }
 
-/* Google Business Profile reviews widget */
+/* Curated Google reviews */
 #reviews{scroll-margin-top:100px}
 .reviews__intro .text-link{margin-top:10px}
-.reviews__widget{width:100%;max-width:100%;min-width:0;margin-inline:auto;overflow:visible}
-.reviews__widget .ti-widget{width:100%;max-width:100%;min-height:0}
+.reviews__cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.review-card{min-width:0;padding:clamp(22px,3vw,34px);border:1px solid var(--line);border-top:3px solid var(--yellow);background:#fff;box-shadow:0 16px 38px -32px rgba(7,27,51,.45)}
+.review-card__top,.review-card__person{display:flex;align-items:center}
+.review-card__top{justify-content:space-between;gap:14px}
+.review-card__person{gap:12px;min-width:0}
+.review-card__avatar{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:#df3f78;color:#fff;font:600 17px var(--head)}
+.review-card__avatar--orange{background:#f4511e}
+.review-card__person h3{font:600 14px/1.35 var(--head);color:var(--ink)}
+.review-card__person div>span{display:block;margin-top:3px;color:var(--muted);font-size:11px}
+.review-card__source{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;color:var(--blue);font-size:18px;transition:background .2s,color .2s}
+.review-card__source:hover{background:var(--blue);color:#fff}
+.review-card__rating{display:flex;align-items:center;gap:10px;margin:20px 0 14px;color:#f4b400}
+.review-card__rating span{font-size:19px;letter-spacing:1px;line-height:1}
+.review-card__rating b{color:var(--muted);font-size:11px;font-weight:600}
+.review-card blockquote{margin:0;color:var(--ink);font-size:14px;line-height:1.8}
+@media(max-width:700px){.reviews__cards{grid-template-columns:1fr;gap:14px}.review-card{padding:22px}}
 
 /* My Tools directory */
 .tools-hero .display{max-width:10em}
