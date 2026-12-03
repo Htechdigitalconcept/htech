@@ -31,6 +31,7 @@ assert(styles.includes('.portrait-frame--full img{object-fit:contain'), 'Homepag
 assert(styles.includes('.page-hero__grid .portrait-frame{max-width:420px;justify-self:end;width:100%;aspect-ratio:2/3}'), 'About page should retain its original portrait frame ratio.');
 for (const file of ['index.html', 'contact.html']) {
   const html = fs.readFileSync(path.join(root, file), 'utf8');
-  assert(html.includes('assets/js/reviews-widget.js'), `${file} should defer the review widget until needed.`);
+  assert(!html.includes('assets/js/reviews-widget.js'), `${file} should not load an expired third-party review widget.`);
+  assert(html.includes('reviews__cards'), `${file} should display lightweight local review cards.`);
 }
 console.log('Local fonts, optimized logo, responsive card images, and deferred reviews verified site-wide.');
