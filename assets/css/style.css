@@ -575,8 +575,10 @@ body.gallery-open{overflow:hidden}
 /* Curated Google reviews */
 #reviews{scroll-margin-top:100px}
 .reviews__intro .text-link{margin-top:10px}
-.reviews__cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.review-card{min-width:0;padding:clamp(22px,3vw,34px);border:1px solid var(--line);border-top:3px solid var(--yellow);background:#fff;box-shadow:0 16px 38px -32px rgba(7,27,51,.45)}
+.reviews__slider{overflow:hidden;position:relative}
+.reviews__cards{display:flex;gap:20px;will-change:transform;touch-action:pan-y;transition:transform .5s cubic-bezier(.22,.68,0,1)}
+.reviews__cards.is-resetting{transition:none!important}
+.review-card{flex:0 0 calc((100% - 40px)/3);min-width:0;padding:clamp(22px,3vw,34px);border:1px solid var(--line);border-top:3px solid var(--yellow);background:#fff;box-shadow:0 16px 38px -32px rgba(7,27,51,.45)}
 .review-card__top,.review-card__person{display:flex;align-items:center}
 .review-card__top{justify-content:space-between;gap:14px}
 .review-card__person{gap:12px;min-width:0}
@@ -590,7 +592,14 @@ body.gallery-open{overflow:hidden}
 .review-card__rating span{font-size:19px;letter-spacing:1px;line-height:1}
 .review-card__rating b{color:var(--muted);font-size:11px;font-weight:600}
 .review-card blockquote{margin:0;color:var(--ink);font-size:14px;line-height:1.8}
-@media(max-width:700px){.reviews__cards{grid-template-columns:1fr;gap:14px}.review-card{padding:22px}}
+.reviews__controls{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:18px}
+.reviews__control{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font-size:20px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.reviews__control:hover,.reviews__control:focus-visible{border-color:var(--blue);background:var(--blue);color:#fff}
+.reviews__control:focus-visible{outline:3px solid rgba(11,31,58,.25);outline-offset:3px}
+.reviews__status{min-width:68px;color:var(--muted);font:600 12px var(--head);text-align:center}
+@media(max-width:900px){.review-card{flex-basis:calc((100% - 20px)/2)}}
+@media(max-width:700px){.reviews__cards{gap:14px}.review-card{flex-basis:100%;padding:22px}.reviews__controls{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.reviews__cards{transition:none!important}}
 
 /* My Tools directory */
 .tools-hero .display{max-width:10em}

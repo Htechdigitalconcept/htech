@@ -763,6 +763,135 @@
   measure();
 })();
 
+/* Google reviews: responsive, infinitely looping carousel */
+(function () {
+  var track = document.querySelector('.reviews__cards');
+  if (!track) return;
+  var cards = Array.prototype.slice.call(track.querySelectorAll('.review-card'));
+  if (cards.length < 2) return;
+
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var slider = document.createElement('div');
+  slider.className = 'reviews__slider';
+  slider.setAttribute('data-reviews-slider', '');
+  track.parentNode.insertBefore(slider, track);
+  slider.appendChild(track);
+
+  var controls = document.createElement('div');
+  controls.className = 'reviews__controls';
+  controls.setAttribute('aria-label', 'Review carousel controls');
+  var previous = document.createElement('button');
+  previous.className = 'reviews__control';
+  previous.type = 'button';
+  previous.setAttribute('aria-label', 'Show previous reviews');
+  previous.innerHTML = '<span aria-hidden="true">&#8592;</span>';
+  var status = document.createElement('span');
+  status.className = 'reviews__status';
+  status.setAttribute('aria-live', 'polite');
+  status.setAttribute('aria-atomic', 'true');
+  var next = document.createElement('button');
+  next.className = 'reviews__control';
+  next.type = 'button';
+  next.setAttribute('aria-label', 'Show next reviews');
+  next.innerHTML = '<span aria-hidden="true">&#8594;</span>';
+  controls.appendChild(previous);
+  controls.appendChild(status);
+  controls.appendChild(next);
+  slider.parentNode.insertBefore(controls, slider.nextSibling);
+
+  cards.forEach(function (card) {
+    card.classList.remove('reveal', 'is-visible', 'd-100', 'd-120', 'd-160', 'd-200', 'd-240', 'd-300');
+  });
+
+  var timer = 0;
+  var paused = false;
+  var moving = false;
+
+  function visibleCount() {
+    if (window.matchMedia('(max-width: 700px)').matches) return 1;
+    if (window.matchMedia('(max-width: 900px)').matches) return 2;
+    return 3;
+  }
+
+  function updateStatus() {
+    var firstCard = track.querySelector('.review-card h3');
+    var lastVisible = track.children[Math.min(visibleCount(), track.children.length) - 1];
+    var lastName = lastVisible && lastVisible.querySelector('h3');
+    status.textContent = firstCard && lastName ? firstCard.textContent.trim() + ' – ' + lastName.textContent.trim() : 'Google reviews';
+  }
+
+  function distance() {
+    var first = track.querySelector('.review-card');
+    if (!first) return 0;
+    var gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    return first.getBoundingClientRect().width + gap;
+  }
+
+  function finishMove() {
+    track.classList.add('is-resetting');
+    track.style.transform = 'translate3d(0,0,0)';
+    track.offsetHeight;
+    track.classList.remove('is-resetting');
+    moving = false;
+    updateStatus();
+  }
+
+  function advance(direction) {
+    if (moving) return;
+    moving = true;
+    var amount = distance();
+    if (!amount) { moving = false; return; }
+    if (direction > 0) {
+      track.style.transform = 'translate3d(' + (-amount) + 'px,0,0)';
+      track.addEventListener('transitionend', function onEnd(event) {
+        if (event.target !== track || event.propertyName !== 'transform') return;
+        track.removeEventListener('transitionend', onEnd);
+        track.appendChild(track.firstElementChild);
+        finishMove();
+      });
+    } else {
+      track.classList.add('is-resetting');
+      track.insertBefore(track.lastElementChild, track.firstElementChild);
+      track.style.transform = 'translate3d(' + (-amount) + 'px,0,0)';
+      track.offsetHeight;
+      track.classList.remove('is-resetting');
+      requestAnimationFrame(function () {
+        track.style.transform = 'translate3d(0,0,0)';
+      });
+      track.addEventListener('transitionend', function onEnd(event) {
+        if (event.target !== track || event.propertyName !== 'transform') return;
+        track.removeEventListener('transitionend', onEnd);
+        moving = false;
+        updateStatus();
+      });
+    }
+  }
+
+  function stopTimer() {
+    window.clearInterval(timer);
+    timer = 0;
+  }
+
+  function startTimer() {
+    stopTimer();
+    if (!paused && !reducedMotion.matches && !document.hidden) timer = window.setInterval(function () { advance(1); }, 4500);
+  }
+
+  previous.addEventListener('click', function () { advance(-1); startTimer(); });
+  next.addEventListener('click', function () { advance(1); startTimer(); });
+  slider.addEventListener('mouseenter', function () { paused = true; stopTimer(); });
+  slider.addEventListener('mouseleave', function () { paused = false; startTimer(); });
+  slider.addEventListener('focusin', function () { paused = true; stopTimer(); });
+  slider.addEventListener('focusout', function (event) {
+    if (!slider.contains(event.relatedTarget)) { paused = false; startTimer(); }
+  });
+  document.addEventListener('visibilitychange', startTimer);
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', startTimer);
+  window.addEventListener('resize', updateStatus);
+  updateStatus();
+  startTimer();
+})();
+
 
 /* Hero: generated website-build scene (scale to fit, pause off-screen, depth on pointer) */
 (function () {

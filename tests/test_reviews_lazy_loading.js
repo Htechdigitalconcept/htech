@@ -14,5 +14,9 @@ for (const page of ['index.html', 'contact.html']) {
   assert(html.includes('https://share.google/33sU2PdEsy0GGUZn7'), `${page} should link readers to Google reviews.`);
 }
 const styles = fs.readFileSync(path.join(root, 'assets/css/style.css'), 'utf8');
-assert(styles.includes('.reviews__cards{display:grid'), 'Static review cards should use the site layout.');
+assert(styles.includes('.reviews__cards{display:flex'), 'Review cards should use the horizontal carousel track.');
+assert(styles.includes('.reviews__slider{overflow:hidden'), 'The review carousel should clip cards outside the slide viewport.');
+const script = fs.readFileSync(path.join(root, 'assets/js/main.js'), 'utf8');
+assert(script.includes('Google reviews: responsive, infinitely looping carousel'), 'The homepage and Contact page should initialize the infinite review carousel.');
+assert(script.includes('Show previous reviews') && script.includes('Show next reviews'), 'The carousel should include accessible navigation controls.');
 console.log('Both supplied Google reviews render locally without the expired Trustindex subscription.');
