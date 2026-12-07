@@ -476,8 +476,9 @@
         }
 
         var dialogPageLabel = dialogPage.querySelector('[data-dialog-page-label]');
-        dialogPage.href = previewIsLive ? liveUrl : page;
-        if (previewIsLive) {
+        var pageIsExternal = /^https?:\/\//i.test(page);
+        dialogPage.href = page;
+        if (pageIsExternal) {
           dialogPage.target = '_blank';
           dialogPage.rel = 'noopener noreferrer';
           if (dialogPageLabel) dialogPageLabel.textContent = 'Open live website';
