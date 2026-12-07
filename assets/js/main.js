@@ -475,7 +475,17 @@
           dialogImage.removeAttribute('src');
         }
 
-        dialogPage.href = page;
+        var dialogPageLabel = dialogPage.querySelector('[data-dialog-page-label]');
+        dialogPage.href = previewIsLive ? liveUrl : page;
+        if (previewIsLive) {
+          dialogPage.target = '_blank';
+          dialogPage.rel = 'noopener noreferrer';
+          if (dialogPageLabel) dialogPageLabel.textContent = 'Open live website';
+        } else {
+          dialogPage.removeAttribute('target');
+          dialogPage.removeAttribute('rel');
+          if (dialogPageLabel) dialogPageLabel.textContent = 'View full project page';
+        }
         dialog.setAttribute('aria-label', 'Quick overview — ' + title);
         lastTrigger = trigger;
         dialog.showModal();
