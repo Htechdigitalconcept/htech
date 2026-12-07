@@ -8,7 +8,8 @@ const tools = [
   ['Schema Builder', 'schema-builder.html'],
   ['Advanced Site Auditor', 'site-audit.html'],
   ['Migration &amp; Redirect QA Lab', 'migration-qa.html'],
-  ['WooCommerce Catalog Analyzer', 'woocommerce-catalog.html']
+  ['WooCommerce Catalog Analyzer', 'woocommerce-catalog.html'],
+  ['SnapScan AI', 'https://snapscan-eight.vercel.app/']
 ];
 function navBlock(html, start) {
   const index = html.indexOf(start);
@@ -36,5 +37,7 @@ for (const name of fs.readdirSync(path.join(root, 'projects')).filter(name => na
   assert(/href="\.\.\/my-tools\.html"[^>]*>All tools<\/a>/.test(html), `${name} footer should link to the tool directory.`);
 }
 assert(page.includes('class="tool-directory-card reveal'), 'My Tools page should present a tool directory.');
-assert.equal((page.match(/class="tool-directory-card /g) || []).length, 5, 'My Tools page should contain all five standalone tools.');
-console.log('My Tools directory, all five tool links, and site-wide navigation verified.');
+assert.equal((page.match(/class="tool-directory-card /g) || []).length, 6, 'My Tools page should contain the five web tools and SnapScan AI.');
+assert(page.includes('href="https://snapscan-eight.vercel.app/" target="_blank" rel="noopener noreferrer"'), 'SnapScan AI should open safely in a new tab.');
+assert(page.includes('FIVE FREE WEB TOOLS') && page.includes('DOCUMENT SCANNER APP'), 'The directory should distinguish free website tools from the document scanner app.');
+console.log('My Tools directory, five free website tools, SnapScan AI, and site-wide navigation verified.');
