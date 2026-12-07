@@ -13,7 +13,8 @@ assert.equal(count(/class="portfolio-card reveal[^\"]*" data-cat="development"/g
 assert.equal(count(/class="portfolio-card__summary"/g, html), 14, 'Each portfolio card should have a concise project summary.');
 assert(!html.includes('class="project-list'), 'The portfolio should not split one website project into a separate text-only list.');
 assert(html.includes('href="#design"') && html.includes('href="#development"'), 'The hero should provide direct category navigation.');
-assert(css.includes('.portfolio-grid--curated{grid-template-columns:repeat(2'), 'Project cards should use a consistent, spacious two-column desktop grid.');
-assert(css.includes('@media(max-width:700px){.portfolio-hero'), 'The new portfolio layout should adapt for mobile.');
+assert(css.includes('.portfolio-grid--curated{grid-template-columns:repeat(3'), 'Project cards should use a three-column desktop grid.');
+assert(css.includes('@media(max-width:900px){.portfolio-hero__layout') && css.includes('.portfolio-grid--curated{grid-template-columns:repeat(2'), 'The project grid should step down to two columns on tablet.');
+assert(css.includes('@media(max-width:700px){.portfolio-hero') && css.includes('.portfolio-grid--curated{grid-template-columns:1fr'), 'The portfolio should stack cards on mobile.');
 assert(css.includes('.portfolio-grid--curated .portfolio-card:hover'), 'Project cards should have a deliberate interactive state.');
 console.log('Portfolio sections, card counts, descriptions, hierarchy and responsive layout verified.');
