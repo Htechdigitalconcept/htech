@@ -8,11 +8,12 @@ const count = (pattern, text) => (text.match(pattern) || []).length;
 const design = html.slice(html.indexOf('id="design"'), html.indexOf('id="development"'));
 const digital = html.slice(html.indexOf('id="development"'), html.indexOf('class="section section--blue final-cta"'));
 assert(design && digital, 'Portfolio should have clear website and digital product sections.');
-assert.equal(count(/class="portfolio-card reveal[^\"]*" data-cat="design"/g, design), 9, 'All nine fully presented website projects should be grouped together in one grid.');
+assert.equal(count(/class="portfolio-card reveal[^\"]*" data-cat="design"/g, design), 10, 'All ten fully presented website projects should be grouped together in one grid.');
 assert.equal(count(/class="portfolio-card reveal[^\"]*" data-cat="development"/g, digital), 6, 'All six digital product projects should be grouped together in one grid.');
-assert.equal(count(/class="portfolio-card__summary"/g, html), 15, 'Each portfolio card should have a concise project summary.');
+assert.equal(count(/class="portfolio-card__summary"/g, html), 16, 'Each portfolio card should have a concise project summary.');
 assert(html.includes('data-live-preview="https://nonem.fr/"'), 'The NONEM case study should offer a live website preview.');
-assert(html.includes('<b>09 projects'), 'The portfolio category count should reflect the nine fully presented website projects.');
+assert(html.includes('data-live-preview="https://bbn-international.com/"'), 'The BBN case study should offer a live website preview.');
+assert(html.includes('<b>10 projects'), 'The portfolio category count should reflect the ten fully presented website projects.');
 for (const placeholder of ['https://sippyn.com/', 'https://www.montableau.fr/', 'https://sandpaperstreetwear.co.uk/']) {
   assert(!html.includes(placeholder), `Do not publish a generic placeholder card for ${placeholder} before its project details are ready.`);
 }
