@@ -1,0 +1,36 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const root = path.join(__dirname, '..');
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+const portfolio = read('portfolio.html');
+const homepage = read('index.html');
+const project = read('projects/pornquebec.html');
+const script = read('assets/js/main.js');
+const style = read('assets/css/style.css');
+const liveUrl = 'https://pornquebec.ca/';
+
+assert(portfolio.includes('projects/pornquebec.html') && portfolio.includes('images/pornquebec/woocommerce-products.webp'), 'Porn Quebec should have a screenshot-backed portfolio card and its own project page.');
+assert(portfolio.includes(`data-live-preview="${liveUrl}"`), 'The portfolio card should link to the live store.');
+for (const detail of ['WordPress', 'WooCommerce', 'product-page SEO', 'Rank Math', 'WooCommerce Product schema', '84 to 88 out of 100', 'one remaining']) {
+  assert(project.toLowerCase().includes(detail.toLowerCase()), `The case study should accurately describe the supplied store evidence: ${detail}.`);
+}
+assert(project.includes(liveUrl), 'The project detail page should link to the live store.');
+for (const asset of ['woocommerce-products.webp', 'rank-math-product-seo.webp']) {
+  const file = path.join(root, 'images/pornquebec', asset);
+  assert(fs.existsSync(file), `Missing supplied screenshot ${asset}.`);
+  assert(fs.statSync(file).size < 200_000, `${asset} should be optimized for web delivery.`);
+  assert(project.includes(`../images/pornquebec/${asset}`), `The project page should show ${asset}.`);
+}
+
+const cards = Array.from(portfolio.matchAll(/<article\b([^>]*data-project-order="(\d+)"[^>]*)>([\s\S]*?)<\/article>/g));
+assert(cards.length >= 18, 'Every website and digital product should be represented in the ordered project feed.');
+const orders = cards.map((card) => Number(card[2]));
+assert.equal(new Set(orders).size, orders.length, 'Portfolio recency order values should be unique.');
+assert.equal(Math.max(...orders), 18, 'The newest project should have the highest recency rank.');
+assert(cards.some((card) => card[3].includes('projects/pornquebec.html') && Number(card[2]) === 18), 'Porn Quebec should be the newest project in the feed.');
+assert(homepage.includes('Latest projects') && homepage.includes('seven most recently added projects'), 'The homepage should identify its automatically updated latest-projects selection.');
+assert(script.includes("fetch('portfolio.html'") && script.includes("data-project-order"), 'The homepage should hydrate project cards from the ordered portfolio source.');
+assert(script.includes('cards.slice(0, 7)') && script.includes("latestprojects:updated"), 'The homepage should keep the latest seven projects and refresh carousel/dialog behavior after hydration.');
+assert(style.includes('.hscroll__track .portfolio-card__summary'), 'Latest project summaries should fit the homepage carousel cards.');
+console.log('Porn Quebec case study, supplied screenshots, live link, and latest-project homepage feed verified.');
