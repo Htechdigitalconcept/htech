@@ -8,12 +8,13 @@ const count = (pattern, text) => (text.match(pattern) || []).length;
 const design = html.slice(html.indexOf('id="design"'), html.indexOf('id="development"'));
 const digital = html.slice(html.indexOf('id="development"'), html.indexOf('class="section section--blue final-cta"'));
 assert(design && digital, 'Portfolio should have clear website and digital product sections.');
-assert.equal(count(/class="portfolio-card reveal[^\"]*" data-cat="design"/g, design), 11, 'All eleven fully presented website projects should be grouped together in one grid.');
+assert.equal(count(/class="portfolio-card reveal[^\"]*" data-cat="design"/g, design), 12, 'All twelve fully presented website projects should be grouped together in one grid.');
 assert.equal(count(/class="portfolio-card reveal[^\"]*" data-cat="development"/g, digital), 6, 'All six digital product projects should be grouped together in one grid.');
-assert.equal(count(/class="portfolio-card__summary"/g, html), 17, 'Each portfolio card should have a concise project summary.');
+assert.equal(count(/class="portfolio-card__summary"/g, html), 18, 'Each portfolio card should have a concise project summary.');
 assert(html.includes('data-live-preview="https://nonem.fr/"'), 'The NONEM case study should offer a live website preview.');
 assert(html.includes('data-live-preview="https://bbn-international.com/"'), 'The BBN case study should offer a live website preview.');
-assert(html.includes('<b>11 projects'), 'The portfolio category count should reflect the eleven fully presented website projects.');
+assert(html.includes('<b>12 projects'), 'The portfolio category count should reflect the twelve fully presented website projects.');
+assert(html.includes('data-live-preview="https://pornquebec.ca/"'), 'Porn Quebec should offer a live website preview.');
 assert(html.includes('data-live-preview="https://bambinositters.com/"'), 'The Bambino case study should offer a live website preview.');
 for (const placeholder of ['https://sippyn.com/', 'https://www.montableau.fr/', 'https://sandpaperstreetwear.co.uk/']) {
   assert(!html.includes(placeholder), `Do not publish a generic placeholder card for ${placeholder} before its project details are ready.`);

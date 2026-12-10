@@ -432,7 +432,9 @@
       if (dialog.open) dialog.close();
     }
 
-    document.querySelectorAll('[data-project-open]').forEach(function (trigger) {
+    function bindProjectTrigger(trigger) {
+      if (trigger.dataset.projectBound === 'true') return;
+      trigger.dataset.projectBound = 'true';
       trigger.setAttribute('aria-haspopup', 'dialog');
       trigger.addEventListener('click', function (event) {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
@@ -493,6 +495,11 @@
         document.body.classList.add('dialog-open');
         dialog.querySelector('[data-dialog-close]').focus();
       });
+    }
+
+    document.querySelectorAll('[data-project-open]').forEach(bindProjectTrigger);
+    document.addEventListener('latestprojects:updated', function () {
+      document.querySelectorAll('[data-project-open]').forEach(bindProjectTrigger);
     });
 
     liveButton.addEventListener('click', showLivePreview);
@@ -739,12 +746,45 @@
   });
 })();
 
+/* Home: hydrate the carousel from the newest ordered portfolio entries. */
+(function () {
+  var root = document.querySelector('[data-hscroll]');
+  if (!root || !window.fetch || !window.DOMParser) return;
+  var track = root.querySelector('.hscroll__track');
+
+  fetch('portfolio.html', { credentials: 'same-origin' })
+    .then(function (response) {
+      if (!response.ok) throw new Error('Portfolio feed is unavailable.');
+      return response.text();
+    })
+    .then(function (markup) {
+      var source = new DOMParser().parseFromString(markup, 'text/html');
+      var cards = Array.prototype.slice.call(source.querySelectorAll('.portfolio-grid--curated > .portfolio-card[data-project-order]'));
+      cards.sort(function (a, b) {
+        return Number(b.getAttribute('data-project-order')) - Number(a.getAttribute('data-project-order'));
+      });
+      cards = cards.slice(0, 7).map(function (card) {
+        var clone = card.cloneNode(true);
+        clone.classList.remove('reveal', 'is-visible', 'd-80', 'd-100', 'd-120', 'd-140', 'd-160', 'd-200', 'd-240', 'd-300');
+        return clone;
+      });
+      if (!cards.length) return;
+      var endLink = track.querySelector('.hscroll__end');
+      track.querySelectorAll('.portfolio-card').forEach(function (card) { card.remove(); });
+      cards.forEach(function (card) { track.insertBefore(card, endLink); });
+      root.setAttribute('data-latest-projects-loaded', 'true');
+      document.dispatchEvent(new CustomEvent('latestprojects:updated'));
+    })
+    .catch(function () { root.setAttribute('data-latest-projects-loaded', 'fallback'); });
+})();
+
 /* Home: pinned horizontal project scroll (native sticky + scroll progress) */
 (function () {
   var root = document.querySelector('[data-hscroll]');
   if (!root) return;
   var track = root.querySelector('.hscroll__track'), bar = root.querySelector('.hscroll__bar i'),
-      cnt = root.querySelector('[data-hs-count]'), cards = track.querySelectorAll('.portfolio-card');
+      cnt = root.querySelector('[data-hs-count]');
+  function cards() { return track.querySelectorAll('.portfolio-card'); }
   var mq = window.matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)');
   var cur = 0, target = 0, dist = 0, raf = 0, on = false;
   function measure() {
@@ -762,11 +802,13 @@
     cur += (target - cur) * 0.14;
     if (Math.abs(target - cur) < 0.4) cur = target;
     track.style.transform = 'translate3d(' + (-cur) + 'px,0,0)';
-    var p = dist ? cur / dist : 0, i = Math.min(cards.length, Math.round(p * (cards.length - 1)) + 1);
+    var total = cards().length;
+    var p = dist ? cur / dist : 0, i = Math.min(total, Math.round(p * (total - 1)) + 1);
     bar.style.transform = 'scaleX(' + p + ')';
-    cnt.textContent = ('0' + i).slice(-2) + ' / ' + ('0' + cards.length).slice(-2);
+    cnt.textContent = ('0' + i).slice(-2) + ' / ' + ('0' + total).slice(-2);
     raf = (cur === target) ? 0 : requestAnimationFrame(tick);
   }
+  document.addEventListener('latestprojects:updated', measure);
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', measure);
   window.addEventListener('load', measure);

@@ -253,6 +253,10 @@ ol,ul{padding:0;list-style:none}
 .portfolio-card__hint{position:absolute;left:16px;bottom:16px;z-index:3;padding:8px 12px;background:rgba(7,27,51,.82);color:var(--white);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
 .portfolio-card:hover .portfolio-card__hint,.portfolio-card:focus-within .portfolio-card__hint{opacity:1;transform:translateY(0)}
 .portfolio-card__body{padding-top:22px;border-top:3px solid var(--line);transition:border-color .35s ease}
+.portfolio-card__summary{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.6}
+.portfolio-card__media--pornquebec{background:#e5eff1}
+.portfolio-card__media--pornquebec .portfolio-card__img--first{object-position:center 48%}
+.portfolio-card__media--pornquebec .portfolio-card__tag{background:rgba(23,107,123,.92)}
 .portfolio-card:hover .portfolio-card__body,.portfolio-card:focus-within .portfolio-card__body{border-top-color:var(--yellow)}
 .portfolio-card__cat{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
 .portfolio-card h2{font:600 clamp(22px,2vw,28px)/1.18 var(--head);letter-spacing:-.04em;margin:12px 0 16px}
@@ -1088,6 +1092,7 @@ body.gallery-open{overflow:hidden}
 .hscroll__track .portfolio-card__media--bot,.hscroll__track .portfolio-card__media--tool{min-height:0;padding:36px 10px 10px}
 .hscroll__track .botchat,.hscroll__track .tcov{transform:scale(.78);transform-origin:center}
 .hscroll__track .portfolio-card__body{flex:1;min-height:130px}
+.hscroll__track .portfolio-card__summary{display:-webkit-box;overflow:hidden;margin:0 0 14px;color:var(--muted);font-size:12px;line-height:1.55;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .hscroll__end{flex:none;width:min(340px,70vw);display:grid;align-content:center;gap:14px;padding:32px;border:1px dashed var(--line);border-radius:16px;background:var(--soft);font:600 clamp(24px,2.6vw,34px)/1.1 var(--head);letter-spacing:-.03em;transition:border-color .3s,color .3s}
 .hscroll__end:hover{border-color:var(--blue);color:var(--blue)}
 .hscroll__bar{height:3px;margin:26px var(--pad) 0;border-radius:2px;background:var(--line);overflow:hidden}
