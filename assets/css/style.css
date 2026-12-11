@@ -257,6 +257,9 @@ ol,ul{padding:0;list-style:none}
 .portfolio-card__media--pornquebec{background:#e5eff1}
 .portfolio-card__media--pornquebec .portfolio-card__img--first{object-position:center 48%}
 .portfolio-card__media--pornquebec .portfolio-card__tag{background:rgba(23,107,123,.92)}
+.portfolio-card__media--atunya{background:#0a0a0a}
+.portfolio-card__media--atunya .portfolio-card__img--first{object-fit:contain;padding:6px}
+.portfolio-card__media--atunya .portfolio-card__tag{background:rgba(232,44,58,.94)}
 .portfolio-card:hover .portfolio-card__body,.portfolio-card:focus-within .portfolio-card__body{border-top-color:var(--yellow)}
 .portfolio-card__cat{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
 .portfolio-card h2{font:600 clamp(22px,2vw,28px)/1.18 var(--head);letter-spacing:-.04em;margin:12px 0 16px}
