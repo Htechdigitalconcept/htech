@@ -60,6 +60,7 @@
 .portfolio-grid--curated .portfolio-card__media--bambino .portfolio-card__tag{background:rgba(239,78,50,.92)}
 .portfolio-grid--curated .portfolio-card__media--pornquebec{background:#0b1c52}
 .portfolio-grid--curated .portfolio-card__media--pornquebec .portfolio-card__img--first{object-fit:contain;padding:6px;object-position:center}
+.portfolio-grid--curated .portfolio-card__media--pornquebec .portfolio-card__img--second{object-fit:contain;padding:7px;background:#0b1c52}
 .portfolio-grid--curated .portfolio-card__media--pornquebec .portfolio-card__tag{background:rgba(226,20,128,.94)}
 .portfolio-grid--curated .portfolio-card__media--atunya{background:#0a0a0a}
 .portfolio-grid--curated .portfolio-card__media--atunya .portfolio-card__img--first{object-fit:contain;padding:6px}
