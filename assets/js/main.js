@@ -445,6 +445,8 @@
         var summary = trigger.getAttribute('data-project-summary') || '';
         var services = trigger.getAttribute('data-project-services') || '';
         var image = trigger.getAttribute('data-project-image') || '';
+        var imageAlt = trigger.getAttribute('data-project-image-alt') || title + ' website preview';
+        var imageFit = trigger.getAttribute('data-project-image-fit') || '';
         var page = trigger.getAttribute('data-project-page') || trigger.getAttribute('href') || 'portfolio.html';
         liveUrl = trigger.getAttribute('data-live-preview') || '';
         previewIsLive = Boolean(liveUrl);
@@ -470,10 +472,12 @@
 
         if (image) {
           dialogMedia.hidden = false;
+          dialogMedia.classList.toggle('project-dialog__media--contain', imageFit === 'contain');
           dialogImage.src = image;
-          dialogImage.alt = title + ' website preview';
+          dialogImage.alt = imageAlt;
         } else {
           dialogMedia.hidden = true;
+          dialogMedia.classList.remove('project-dialog__media--contain');
           dialogImage.removeAttribute('src');
         }
 

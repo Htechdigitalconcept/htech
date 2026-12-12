@@ -11,6 +11,14 @@ const style = read('assets/css/style.css');
 const liveUrl = 'https://pornquebec.ca/';
 
 assert(portfolio.includes('projects/pornquebec.html') && portfolio.includes('images/pornquebec/affiliate-desktop-hero.webp'), 'Porn Quebec should have a screenshot-backed multilingual affiliate portfolio card and its own project page.');
+for (const source of [portfolio, homepage]) {
+  const card = source.match(/<a class="portfolio-card__link"[^>]*data-project-title="Porn Quebec[\s\S]*?<\/a>/);
+  assert(card, 'Porn Quebec should have a project card on the homepage and portfolio.');
+  assert(card[0].includes('data-project-image="images/pornquebec/affiliate-mobile-hero.webp"'), 'The quick preview should use the mobile homepage screenshot.');
+  assert(card[0].includes('data-project-image-fit="contain"'), 'The tall mobile preview should be contained rather than cropped.');
+  assert(card[0].includes('portfolio-card__img--second" src="images/pornquebec/affiliate-mobile-hero.webp"'), 'The hover/overlay image should use the mobile homepage screenshot.');
+}
+assert(script.includes("classList.toggle('project-dialog__media--contain', imageFit === 'contain')"), 'Portrait project preview images should fit fully in the popup.');
 assert(portfolio.includes(`data-live-preview="${liveUrl}"`), 'The portfolio card should link to the live store.');
 for (const detail of ['affiliate website', 'English and French', 'product discovery', 'category browsing', 'discreet', 'wellness journal', 'Rank Math', 'WooCommerce Product schema', '84 to 88 out of 100']) {
   assert(project.toLowerCase().includes(detail.toLowerCase()), `The case study should accurately describe the supplied store evidence: ${detail}.`);
