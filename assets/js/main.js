@@ -746,6 +746,80 @@
   });
 })();
 
+/* Portfolio: native sharing, platform links, and reliable copy fallback. */
+(function () {
+  var dialog = document.getElementById('portfolio-share-dialog');
+  var openButton = document.querySelector('[data-portfolio-share-open]');
+  if (!dialog || !openButton) return;
+
+  var closeButton = dialog.querySelector('[data-portfolio-share-close]');
+  var nativeButton = dialog.querySelector('[data-portfolio-share-native]');
+  var copyButton = dialog.querySelector('[data-portfolio-share-copy]');
+  var copyLabel = dialog.querySelector('[data-portfolio-share-copy-label]');
+  var status = dialog.querySelector('[data-portfolio-share-status]');
+  var canonical = document.querySelector('link[rel="canonical"]');
+  var shareUrl = canonical ? canonical.href : window.location.href.split('#')[0];
+  var shareTitle = document.title;
+  var shareText = 'Explore selected websites, online stores and digital products by Htech Digital Concepts.';
+  var encodedUrl = encodeURIComponent(shareUrl);
+
+  dialog.querySelector('[data-portfolio-share-linkedin]').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodedUrl;
+  dialog.querySelector('[data-portfolio-share-facebook]').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl;
+  dialog.querySelector('[data-portfolio-share-whatsapp]').href = 'https://wa.me/?text=' + encodeURIComponent(shareText + ' ' + shareUrl);
+  dialog.querySelector('[data-portfolio-share-x]').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodedUrl;
+  if (navigator.share) nativeButton.hidden = false;
+
+  function openShareDialog() {
+    status.textContent = '';
+    copyLabel.textContent = 'Copy link';
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+    closeButton.focus();
+  }
+  function closeShareDialog() {
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+  }
+  function copyFallback() {
+    var field = document.createElement('textarea');
+    field.value = shareUrl;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.appendChild(field);
+    field.select();
+    var copied = document.execCommand('copy');
+    field.remove();
+    if (!copied) throw new Error('Copy unavailable');
+  }
+
+  openButton.addEventListener('click', openShareDialog);
+  closeButton.addEventListener('click', closeShareDialog);
+  dialog.addEventListener('click', function (event) {
+    if (event.target === dialog) closeShareDialog();
+  });
+  dialog.addEventListener('close', function () { openButton.focus(); });
+  copyButton.addEventListener('click', function () {
+    var copied = navigator.clipboard && navigator.clipboard.writeText
+      ? navigator.clipboard.writeText(shareUrl)
+      : Promise.resolve().then(copyFallback);
+    copied.then(function () {
+      copyLabel.textContent = 'Link copied';
+      status.textContent = 'Portfolio link copied. The social preview image is included when the link is shared.';
+    }).catch(function () {
+      status.textContent = 'Copy was not available here. Select and copy the portfolio address from your browser.';
+    });
+  });
+  nativeButton.addEventListener('click', function () {
+    if (!navigator.share) return;
+    navigator.share({ title: shareTitle, text: shareText, url: shareUrl }).then(function () {
+      status.textContent = 'Thanks for sharing the portfolio.';
+    }).catch(function (error) {
+      if (error && error.name !== 'AbortError') status.textContent = 'Your device could not open the share sheet. Choose a social platform below.';
+    });
+  });
+})();
+
 /* Home: hydrate the carousel from the newest ordered portfolio entries. */
 (function () {
   var root = document.querySelector('[data-hscroll]');

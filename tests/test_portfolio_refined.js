@@ -22,12 +22,17 @@ for (const placeholder of ['https://sippyn.com/', 'https://www.montableau.fr/', 
 }
 assert(!html.includes('class="project-list'), 'The portfolio should not split one website project into a separate text-only list.');
 assert(html.includes('href="#design"') && html.includes('href="#development"'), 'The hero should provide direct category navigation.');
+assert(html.includes('data-portfolio-share-open') && html.includes('id="portfolio-share-dialog"'), 'The portfolio hero should provide an accessible share control and dialog.');
+assert(html.includes('data-portfolio-share-linkedin') && html.includes('data-portfolio-share-facebook') && html.includes('data-portfolio-share-whatsapp'), 'The share dialog should provide useful social destinations.');
+assert(html.includes('property="og:image" content="https://htechdc.vercel.app/images/portfolio-share-preview.jpg"') && html.includes('name="twitter:card" content="summary_large_image"'), 'Shared portfolio links should advertise a large, dedicated social preview.');
+assert(require('fs').statSync(require('path').join(__dirname, '../images/portfolio-share-preview.jpg')).size < 200_000, 'Social preview image should be optimized for sharing.');
 assert(css.includes('.portfolio-grid--curated{grid-template-columns:repeat(3'), 'Project cards should use a three-column desktop grid.');
 assert(css.includes('@media(max-width:900px){.portfolio-hero__layout') && css.includes('.portfolio-grid--curated{grid-template-columns:repeat(2'), 'The project grid should step down to two columns on tablet.');
 assert(css.includes('@media(max-width:700px){.portfolio-hero') && css.includes('.portfolio-grid--curated{grid-template-columns:1fr'), 'The portfolio should stack cards on mobile.');
 assert(css.includes('.portfolio-grid--curated .portfolio-card:hover'), 'Project cards should have a deliberate interactive state.');
 assert(css.includes('.portfolio-grid--curated .portfolio-card__media--nonem'), 'NONEM should use the supplied homepage screenshot as its portfolio preview.');
 const script = fs.readFileSync(path.join(root, 'assets/js/main.js'), 'utf8');
+assert(script.includes('navigator.share({ title: shareTitle, text: shareText, url: shareUrl })') && script.includes("navigator.clipboard.writeText(shareUrl)"), 'Portfolio sharing should support native sharing and copy-link fallback.');
 assert(script.includes('dialogPage.href = page') && script.includes('var pageIsExternal = /^https?:\\/\\//i.test(page)'), 'Project cards should preserve their own case-study or live-site destination.');
 assert(script.includes("dialogPage.rel = 'noopener noreferrer'"), 'Direct external project links should open safely.');
 console.log('Portfolio sections, card counts, descriptions, hierarchy and responsive layout verified.');
