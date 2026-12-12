@@ -20,8 +20,10 @@
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/portfolio-refined.css">
   <link rel="stylesheet" href="../assets/css/project-template.css">
+  <link rel="stylesheet" href="../assets/css/project-gallery.css">
   <script src="../assets/js/main.js" defer></script>
   <script src="../assets/js/related-projects.js" defer></script>
+  <script src="../assets/js/project-gallery.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -54,7 +56,8 @@
     </div></section>
 
     <section class="section section--white"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Project gallery</span><h2 class="section-title">{{GALLERY_HEADING}}</h2></div><p class="lede">{{GALLERY_INTRO}}</p></div>
-      <div class="project-template__gallery">
+      <!-- Each source image stays in the HTML for no-JS fallback; the shared gallery enhances these into a swipeable carousel with thumbnails and fullscreen navigation. -->
+      <div class="project-template__gallery" data-project-gallery>
         <figure><img src="../images/{{PROJECT_SLUG}}/{{IMAGE_1}}" alt="{{IMAGE_1_ALT}}" width="{{IMAGE_1_WIDTH}}" height="{{IMAGE_1_HEIGHT}}" loading="lazy" decoding="async"><figcaption>{{IMAGE_1_CAPTION}}</figcaption></figure>
         <figure><img src="../images/{{PROJECT_SLUG}}/{{IMAGE_2}}" alt="{{IMAGE_2_ALT}}" width="{{IMAGE_2_WIDTH}}" height="{{IMAGE_2_HEIGHT}}" loading="lazy" decoding="async"><figcaption>{{IMAGE_2_CAPTION}}</figcaption></figure>
         <figure><img src="../images/{{PROJECT_SLUG}}/{{IMAGE_3}}" alt="{{IMAGE_3_ALT}}" width="{{IMAGE_3_WIDTH}}" height="{{IMAGE_3_HEIGHT}}" loading="lazy" decoding="async"><figcaption>{{IMAGE_3_CAPTION}}</figcaption></figure>
