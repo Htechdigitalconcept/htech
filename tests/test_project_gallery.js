@@ -21,6 +21,11 @@ const porn = fs.readFileSync(path.join(root, 'projects/pornquebec.html'), 'utf8'
 assert.equal((porn.match(/data-pq-slide/g) || []).length, 7, 'Porn Quebec keeps all 7 supplied gallery slides');
 assert.doesNotMatch(porn, /pornquebec-gallery\.js/, 'Porn Quebec uses the shared rather than legacy gallery script');
 
+for (const page of fs.readdirSync(path.join(root, 'projects')).filter((name) => name.endsWith('.html'))) {
+  const html = fs.readFileSync(path.join(root, 'projects', page), 'utf8');
+  assert.doesNotMatch(html, /Back to all projects/i, `${page} has no standalone bottom return section`);
+}
+
 const js = fs.readFileSync(path.join(root, 'assets/js/project-gallery.js'), 'utf8');
 for (const behavior of ['showModal', 'ArrowLeft', 'ArrowRight', 'touchstart', 'touchend', 'aria-label', 'data-fullpage']) {
   assert.ok(js.includes(behavior), `shared gallery supports ${behavior}`);
