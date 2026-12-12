@@ -9,6 +9,15 @@
 <meta property="og:title" content="Portfolio | Htech Digital Concepts">
 <meta property="og:description" content="A curated selection of websites, online stores, web apps and digital tools built around real business needs.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://htechdc.vercel.app/portfolio.html">
+<meta property="og:image" content="https://htechdc.vercel.app/images/portfolio-share-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Htech Digital Concepts portfolio — selected website, e-commerce and digital product projects">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Portfolio | Htech Digital Concepts">
+<meta name="twitter:description" content="A curated selection of websites, online stores, web apps and digital tools built around real business needs.">
+<meta name="twitter:image" content="https://htechdc.vercel.app/images/portfolio-share-preview.jpg">
 <link rel="icon" type="image/png" sizes="96x96" href="images/favicon.png">
 <link rel="preload" href="assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -67,6 +76,13 @@
         <span class="eyebrow eyebrow--light reveal">Portfolio <span aria-hidden="true">/</span> Selected work</span>
         <h1 class="display reveal d-80">Good work.<br><span>Clear purpose.</span></h1>
         <p class="lede reveal d-160">Digital experiences shaped around real people and real business goals—from considered websites to custom tools that make useful work simpler.</p>
+        <div class="portfolio-hero__share reveal d-180">
+          <button class="portfolio-share-button" type="button" data-portfolio-share-open aria-haspopup="dialog" aria-controls="portfolio-share-dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"></path></svg>
+            <span>Share this portfolio</span><span class="portfolio-share-button__arrow" aria-hidden="true">↗</span>
+          </button>
+          <span class="portfolio-hero__share-note">Preview-ready for social</span>
+        </div>
         <nav class="portfolio-hero__links reveal d-200" aria-label="Browse project categories">
           <a href="#design"><span><small>01</small> Websites &amp; commerce</span><b>13 projects <i aria-hidden="true">↘</i></b></a>
           <a href="#development"><span><small>02</small> Digital products</span><b>06 projects <i aria-hidden="true">↘</i></b></a>
@@ -300,6 +316,26 @@
   </section>
 </main>
 
+
+<dialog class="portfolio-share-dialog" id="portfolio-share-dialog" aria-labelledby="portfolio-share-title">
+  <div class="portfolio-share-dialog__inner">
+    <button class="portfolio-share-dialog__close" type="button" data-portfolio-share-close aria-label="Close share options">&times;</button>
+    <div class="portfolio-share-dialog__intro"><span class="eyebrow">Pass it along</span><h2 id="portfolio-share-title">Share the work.</h2><p>Send someone a quick look at selected Htech projects.</p></div>
+    <article class="portfolio-share-preview" aria-label="Social post preview">
+      <img src="images/portfolio-share-preview.jpg" alt="Preview graphic with the headline Built for what’s next and a collage of selected Htech projects" width="1200" height="630" loading="lazy" decoding="async">
+      <div class="portfolio-share-preview__copy"><span>HTECH DIGITAL CONCEPTS</span><h3>Built for what’s next.</h3><p>Websites, e-commerce and digital products with clear purpose.</p><small>htechdc.vercel.app</small></div>
+    </article>
+    <div class="portfolio-share-dialog__actions" aria-label="Share destinations">
+      <button class="portfolio-share-dialog__action portfolio-share-dialog__action--native" type="button" data-portfolio-share-native hidden><span aria-hidden="true">↗</span> Share using your device</button>
+      <a class="portfolio-share-dialog__action" href="#" target="_blank" rel="noopener noreferrer" data-portfolio-share-linkedin>LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="portfolio-share-dialog__action" href="#" target="_blank" rel="noopener noreferrer" data-portfolio-share-facebook>Facebook <span aria-hidden="true">↗</span></a>
+      <a class="portfolio-share-dialog__action" href="#" target="_blank" rel="noopener noreferrer" data-portfolio-share-whatsapp>WhatsApp <span aria-hidden="true">↗</span></a>
+      <a class="portfolio-share-dialog__action" href="#" target="_blank" rel="noopener noreferrer" data-portfolio-share-x>Post on X <span aria-hidden="true">↗</span></a>
+      <button class="portfolio-share-dialog__action portfolio-share-dialog__action--copy" type="button" data-portfolio-share-copy><span data-portfolio-share-copy-label>Copy link</span><span aria-hidden="true">⧉</span></button>
+    </div>
+    <p class="portfolio-share-dialog__status" role="status" aria-live="polite" data-portfolio-share-status></p>
+  </div>
+</dialog>
 
 <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
   <div class="project-dialog__inner">
