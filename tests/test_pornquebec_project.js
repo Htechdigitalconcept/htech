@@ -31,6 +31,10 @@ for (const asset of ['affiliate-home-fr.webp', 'affiliate-home-en.webp', 'affili
   assert(project.includes(`../images/pornquebec/${asset}`), `The project page should show ${asset}.`);
 }
 const galleryScript = read('assets/js/pornquebec-gallery.js');
+assert(project.includes('data-pq-current role="button" tabindex="0"'), 'The active gallery image should be clickable and keyboard-accessible for fullscreen.');
+assert(project.includes('data-pq-lightbox') && project.includes('data-pq-lightbox-close'), 'The case study should include a fullscreen image viewer.');
+assert(galleryScript.includes('image.addEventListener(\'click\', openLightbox)') && galleryScript.includes('lightbox.showModal()'), 'Clicking the active screenshot should open its fullscreen viewer.');
+assert(galleryScript.includes("event.key === 'Enter' || event.key === ' '") && galleryScript.includes("lightbox.addEventListener('close'"), 'The fullscreen viewer should support keyboard activation and return focus on close.');
 const gallerySlides = Array.from(project.matchAll(/data-pq-slide data-src="([^"]+)"/g));
 assert.equal(gallerySlides.length, 7, 'The Porn Quebec gallery should present a focused, seven-image carousel.');
 for (const control of ['data-pq-previous', 'data-pq-next', 'data-pq-count', 'data-pq-caption']) assert(project.includes(control), `Missing carousel control ${control}.`);
