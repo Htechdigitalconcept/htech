@@ -20,16 +20,23 @@ for (const source of [portfolio, homepage]) {
 }
 assert(script.includes("classList.add('project-dialog__media--contain')"), 'Project popup images should fit fully in the media panel.');
 assert(portfolio.includes(`data-live-preview="${liveUrl}"`), 'The portfolio card should link to the live store.');
-for (const detail of ['affiliate website', 'English and French', 'product discovery', 'category browsing', 'discreet', 'wellness journal', 'Rank Math', 'WooCommerce Product schema', '84 to 88 out of 100']) {
+for (const detail of ['affiliate website', 'English and French', 'product discovery', 'category browsing', 'discreet', 'wellness articles']) {
   assert(project.toLowerCase().includes(detail.toLowerCase()), `The case study should accurately describe the supplied store evidence: ${detail}.`);
 }
 assert(project.includes(liveUrl), 'The project detail page should link to the live store.');
-for (const asset of ['affiliate-home-fr.webp', 'affiliate-home-en.webp', 'affiliate-mobile-hero.webp', 'affiliate-mobile-products.webp', 'affiliate-desktop-hero.webp', 'affiliate-desktop-products.webp', 'affiliate-about-full.webp', 'rank-math-product-seo.webp']) {
+for (const asset of ['affiliate-home-fr.webp', 'affiliate-home-en.webp', 'affiliate-mobile-hero.webp', 'affiliate-mobile-products.webp', 'affiliate-desktop-hero.webp', 'affiliate-desktop-products.webp', 'affiliate-about-full.webp']) {
   const file = path.join(root, 'images/pornquebec', asset);
   assert(fs.existsSync(file), `Missing supplied project screenshot ${asset}.`);
   assert(fs.statSync(file).size < 450_000, `${asset} should be optimized for web delivery.`);
   assert(project.includes(`../images/pornquebec/${asset}`), `The project page should show ${asset}.`);
 }
+const galleryScript = read('assets/js/pornquebec-gallery.js');
+const gallerySlides = Array.from(project.matchAll(/data-pq-slide data-src="([^"]+)"/g));
+assert.equal(gallerySlides.length, 7, 'The Porn Quebec gallery should present a focused, seven-image carousel.');
+for (const control of ['data-pq-previous', 'data-pq-next', 'data-pq-count', 'data-pq-caption']) assert(project.includes(control), `Missing carousel control ${control}.`);
+assert(galleryScript.includes('touchstart') && galleryScript.includes('touchend') && galleryScript.includes('data-pq-slide'), 'The screenshot carousel should support touch gestures and thumbnail selection.');
+assert(galleryScript.includes('ArrowRight') && galleryScript.includes('ArrowLeft'), 'The screenshot carousel should support keyboard navigation.');
+assert(!project.includes('pq-fullpage') && !project.includes('rank-math-product-seo.webp'), 'The design gallery should avoid the previous stacked full-page and unrelated SEO screenshot collection.');
 
 const cards = Array.from(portfolio.matchAll(/<article\b([^>]*data-project-order="(\d+)"[^>]*)>([\s\S]*?)<\/article>/g));
 assert(cards.length >= 18, 'Every website and digital product should be represented in the ordered project feed.');
