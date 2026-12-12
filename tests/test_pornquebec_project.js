@@ -18,7 +18,7 @@ for (const source of [portfolio, homepage]) {
   assert(card[0].includes('data-project-image-fit="contain"'), 'The tall mobile preview should be contained rather than cropped.');
   assert(card[0].includes('portfolio-card__img--second" src="images/pornquebec/affiliate-mobile-hero.webp"'), 'The hover/overlay image should use the mobile homepage screenshot.');
 }
-assert(script.includes("classList.toggle('project-dialog__media--contain', imageFit === 'contain')"), 'Portrait project preview images should fit fully in the popup.');
+assert(script.includes("classList.add('project-dialog__media--contain')"), 'Project popup images should fit fully in the media panel.');
 assert(portfolio.includes(`data-live-preview="${liveUrl}"`), 'The portfolio card should link to the live store.');
 for (const detail of ['affiliate website', 'English and French', 'product discovery', 'category browsing', 'discreet', 'wellness journal', 'Rank Math', 'WooCommerce Product schema', '84 to 88 out of 100']) {
   assert(project.toLowerCase().includes(detail.toLowerCase()), `The case study should accurately describe the supplied store evidence: ${detail}.`);

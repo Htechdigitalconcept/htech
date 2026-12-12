@@ -385,6 +385,20 @@
     var dialogServices = dialog.querySelector('[data-dialog-services]');
     var dialogMedia = dialog.querySelector('[data-dialog-media]');
     var dialogImage = dialog.querySelector('[data-dialog-image]');
+    var galleryPrevious = dialog.querySelector('[data-project-gallery-previous]');
+    var galleryNext = dialog.querySelector('[data-project-gallery-next]');
+    var galleryCounter = dialog.querySelector('[data-project-gallery-counter]');
+    var projectShareNative = dialog.querySelector('[data-project-share-native]');
+    var projectShareLinkedIn = dialog.querySelector('[data-project-share-linkedin]');
+    var projectShareFacebook = dialog.querySelector('[data-project-share-facebook]');
+    var projectShareWhatsApp = dialog.querySelector('[data-project-share-whatsapp]');
+    var projectShareCopy = dialog.querySelector('[data-project-share-copy]');
+    var projectShareStatus = dialog.querySelector('[data-project-share-status]');
+    var gallerySlides = [];
+    var galleryIndex = 0;
+    var shareUrl = '';
+    var shareTitle = '';
+    var shareText = '';
     var dialogPage = dialog.querySelector('[data-dialog-page]');
     var liveButton = dialog.querySelector('[data-dialog-live-preview]');
     var livePane = dialog.querySelector('[data-dialog-live]');
@@ -400,6 +414,18 @@
     var liveUrl = '';
     var previewUrl = '';
     var previewIsLive = false;
+    var galleryTouchX = null;
+
+    function renderGallery(index) {
+      if (!gallerySlides.length) return;
+      galleryIndex = (index + gallerySlides.length) % gallerySlides.length;
+      dialogImage.src = gallerySlides[galleryIndex].src;
+      dialogImage.alt = gallerySlides[galleryIndex].alt;
+      galleryPrevious.hidden = gallerySlides.length < 2;
+      galleryNext.hidden = gallerySlides.length < 2;
+      galleryCounter.hidden = gallerySlides.length < 2;
+      galleryCounter.textContent = (galleryIndex + 1) + ' / ' + gallerySlides.length;
+    }
 
     function showOverview() {
       liveFrame.removeAttribute('src');
@@ -446,11 +472,18 @@
         var services = trigger.getAttribute('data-project-services') || '';
         var image = trigger.getAttribute('data-project-image') || '';
         var imageAlt = trigger.getAttribute('data-project-image-alt') || title + ' website preview';
-        var imageFit = trigger.getAttribute('data-project-image-fit') || '';
         var page = trigger.getAttribute('data-project-page') || trigger.getAttribute('href') || 'portfolio.html';
         liveUrl = trigger.getAttribute('data-live-preview') || '';
         previewIsLive = Boolean(liveUrl);
         previewUrl = liveUrl || new URL(page, window.location.href).href;
+        shareUrl = new URL(page, window.location.href).href;
+        shareTitle = title;
+        shareText = summary || 'Take a look at ' + title + '.';
+        projectShareLinkedIn.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(shareUrl);
+        projectShareFacebook.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl);
+        projectShareWhatsApp.href = 'https://wa.me/?text=' + encodeURIComponent(shareText + ' ' + shareUrl);
+        projectShareNative.hidden = typeof navigator.share !== 'function';
+        projectShareStatus.textContent = '';
         showOverview();
         liveButton.hidden = !previewUrl;
         previewActionLabel.textContent = previewIsLive ? 'Preview live website' : 'Preview project page';
@@ -470,15 +503,32 @@
           dialogServices.appendChild(li);
         }
 
-        if (image) {
+        gallerySlides = [];
+        function addGallerySlide(source, alt) {
+          if (!source) return;
+          var resolvedSource = new URL(source, window.location.href).href;
+          if (gallerySlides.some(function (slide) { return slide.src === resolvedSource; })) return;
+          gallerySlides.push({ src: resolvedSource, alt: alt || title + ' project screenshot ' + (gallerySlides.length + 1) });
+        }
+        if (image) addGallerySlide(image, imageAlt);
+        trigger.querySelectorAll('.portfolio-card__media img').forEach(function (img) {
+          addGallerySlide(img.getAttribute('src'), img.getAttribute('alt') || title + ' project screenshot ' + (gallerySlides.length + 1));
+        });
+        (trigger.getAttribute('data-project-gallery') || '').split('|').forEach(function (source) {
+          addGallerySlide(source.trim(), title + ' project gallery image ' + (gallerySlides.length + 1));
+        });
+        if (!image && gallerySlides.length) image = gallerySlides[0].src;
+        if (gallerySlides.length) {
           dialogMedia.hidden = false;
-          dialogMedia.classList.toggle('project-dialog__media--contain', imageFit === 'contain');
-          dialogImage.src = image;
-          dialogImage.alt = imageAlt;
+          dialogMedia.classList.add('project-dialog__media--contain');
+          renderGallery(0);
         } else {
           dialogMedia.hidden = true;
           dialogMedia.classList.remove('project-dialog__media--contain');
           dialogImage.removeAttribute('src');
+          galleryPrevious.hidden = true;
+          galleryNext.hidden = true;
+          galleryCounter.hidden = true;
         }
 
         var dialogPageLabel = dialogPage.querySelector('[data-dialog-page-label]');
@@ -504,6 +554,57 @@
     document.querySelectorAll('[data-project-open]').forEach(bindProjectTrigger);
     document.addEventListener('latestprojects:updated', function () {
       document.querySelectorAll('[data-project-open]').forEach(bindProjectTrigger);
+    });
+
+    galleryPrevious.addEventListener('click', function () { renderGallery(galleryIndex - 1); });
+    galleryNext.addEventListener('click', function () { renderGallery(galleryIndex + 1); });
+    dialogMedia.addEventListener('touchstart', function (event) {
+      if (event.touches.length === 1) galleryTouchX = event.touches[0].clientX;
+    }, { passive: true });
+    dialogMedia.addEventListener('touchend', function (event) {
+      if (galleryTouchX === null || gallerySlides.length < 2) return;
+      var distance = event.changedTouches[0].clientX - galleryTouchX;
+      if (Math.abs(distance) > 45) renderGallery(galleryIndex + (distance < 0 ? 1 : -1));
+      galleryTouchX = null;
+    }, { passive: true });
+    dialog.addEventListener('keydown', function (event) {
+      if (!dialog.open || dialogOverview.hidden || gallerySlides.length < 2 || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      if (/^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(event.target.tagName)) return;
+      event.preventDefault();
+      renderGallery(galleryIndex + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+
+    projectShareNative.addEventListener('click', function () {
+      if (typeof navigator.share !== 'function') return;
+      navigator.share({ title: shareTitle, text: shareText, url: shareUrl }).catch(function (error) {
+        if (error && error.name !== 'AbortError') projectShareStatus.textContent = 'Could not open device sharing.';
+      });
+    });
+    projectShareCopy.addEventListener('click', function () {
+      var copyPromise;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        copyPromise = navigator.clipboard.writeText(shareUrl);
+      } else {
+        copyPromise = new Promise(function (resolve, reject) {
+          var field = document.createElement('textarea');
+          field.value = shareUrl;
+          field.setAttribute('readonly', '');
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.body.appendChild(field);
+          field.select();
+          var copied = false;
+          try { copied = document.execCommand('copy'); } catch (error) { copied = false; }
+          field.remove();
+          if (copied) resolve(); else reject(new Error('Clipboard copy was unavailable.'));
+        });
+      }
+      copyPromise.then(function () {
+        projectShareStatus.textContent = 'Project link copied.';
+      }).catch(function () {
+        projectShareStatus.textContent = 'Copy failed. Choose a share icon instead.';
+      });
     });
 
     liveButton.addEventListener('click', showLivePreview);

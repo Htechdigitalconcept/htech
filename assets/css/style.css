@@ -190,6 +190,12 @@ ol,ul{padding:0;list-style:none}
 .project-dialog__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .project-dialog__media--contain{display:grid;place-items:center;background:#0b1c52}
 .project-dialog__media--contain img{position:relative;inset:auto;width:auto;max-width:100%;height:min(56vh,520px);min-height:260px;object-fit:contain;padding:10px;background:#0b1c52}
+.project-dialog__gallery-arrow{position:absolute;top:50%;z-index:2;display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(7,27,51,.8);color:#fff;font:400 28px/1 var(--head);cursor:pointer;transform:translateY(-50%);transition:background .2s ease,transform .2s ease}
+.project-dialog__gallery-arrow:hover{background:var(--blue);transform:translateY(-50%) scale(1.06)}
+.project-dialog__gallery-arrow--previous{left:12px}
+.project-dialog__gallery-arrow--next{right:12px}
+.project-dialog__gallery-arrow[hidden],.project-dialog__gallery-counter[hidden]{display:none}
+.project-dialog__gallery-counter{position:absolute;right:12px;bottom:12px;z-index:2;padding:5px 9px;border-radius:999px;background:rgba(7,27,51,.82);color:#fff;font:600 10px/1.4 var(--head);letter-spacing:.08em}
 .project-dialog__media--empty{display:grid;place-items:center;padding:38px;text-align:center;background:linear-gradient(135deg,#E9EFF8,#F7F9FC)}
 .project-dialog__media--empty span{font:600 21px/1.3 var(--head);letter-spacing:-.035em;color:var(--navy)}
 .project-dialog__body{position:relative;padding:clamp(28px,4vw,48px)}
@@ -201,6 +207,15 @@ ol,ul{padding:0;list-style:none}
 .project-dialog .meta-list{margin:22px 0 26px}
 .project-dialog__actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px}
 .project-dialog__actions .btn{min-height:48px;padding:12px 20px}
+.project-dialog__share{display:flex;align-items:center;flex-wrap:wrap;gap:9px 14px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+.project-dialog__share-label{color:var(--muted);font:700 10px var(--head);letter-spacing:.12em;text-transform:uppercase}
+.project-dialog__share-actions{display:flex;align-items:center;gap:8px}
+.project-dialog__share-icon{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--navy);font:700 13px/1 var(--head);cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.project-dialog__share-icon:hover,.project-dialog__share-icon:focus-visible{border-color:var(--blue);background:var(--blue);color:#fff;transform:translateY(-2px)}
+.project-dialog__share-icon svg{display:block;width:17px;height:17px;fill:currentColor}
+.project-dialog__share-icon--whatsapp{font-size:9px;letter-spacing:-.04em;text-transform:uppercase}
+.project-dialog__share-icon[hidden]{display:none}
+.project-dialog__share-status{min-width:80px;color:var(--blue);font-size:11px}
 #project-dialog [hidden]{display:none!important}
 .project-dialog--live-preview{width:min(1240px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto}
 .project-dialog__live{padding:clamp(18px,3vw,30px)}
@@ -246,7 +261,7 @@ ol,ul{padding:0;list-style:none}
 .portfolio-card__link{display:block}
 .portfolio-card__media{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--soft);isolation:isolate}
 .portfolio-card__media::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(7,27,51,.08),transparent 45%,rgba(7,27,51,.18));opacity:0;transition:opacity .35s ease}
-.portfolio-card__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .42s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.portfolio-card__img{position:absolute;inset:0;width:100%;height:100%;padding:8px;object-fit:contain;transition:opacity .42s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .portfolio-card__img--second{opacity:0;transform:translateX(6%) scale(1.04)}
 .portfolio-card__media--dj-nito .portfolio-card__img--second{object-fit:contain;padding:8px;background:radial-gradient(ellipse at 50% 45%,#25262b 0%,#101114 72%)}
 .portfolio-card:hover .portfolio-card__media::after,.portfolio-card:focus-within .portfolio-card__media::after{opacity:1}
