@@ -746,6 +746,108 @@
   });
 })();
 
+/* Individual case studies: install a reusable share action on every project hero. New project pages inherit this by using .page-hero--project with the shared main.js. */
+(function () {
+  var hero = document.querySelector('.page-hero--project');
+  if (!hero || document.querySelector('[data-project-share-open]')) return;
+  var content = hero.querySelector('.page-hero__grid > div') || hero;
+  var canonical = document.querySelector('link[rel="canonical"]');
+  var imageMeta = document.querySelector('meta[property="og:image"]');
+  var titleMeta = document.querySelector('meta[property="og:title"]');
+  var descriptionMeta = document.querySelector('meta[property="og:description"]');
+  var shareUrl = canonical ? canonical.href : window.location.href.split('#')[0];
+  var pageTitle = titleMeta ? titleMeta.content : (document.querySelector('h1') || {}).textContent || document.title;
+  var pageDescription = descriptionMeta ? descriptionMeta.content : (document.querySelector('meta[name="description"]') || {}).content || '';
+  var shareImage = imageMeta ? imageMeta.content : new URL('images/portfolio-share-preview.jpg', window.location.href).href;
+  var shareAlt = (document.querySelector('meta[property="og:image:alt"]') || {}).content || pageTitle;
+  var hostname = new URL(shareUrl).hostname.replace(/^www\./, '');
+  var shareText = pageDescription || ('Explore this project by Htech Digital Concepts: ' + pageTitle);
+
+  var wrapper = document.createElement('div');
+  wrapper.className = 'project-share';
+  var trigger = document.createElement('button');
+  trigger.className = 'project-share__trigger';
+  trigger.type = 'button';
+  trigger.setAttribute('data-project-share-open', '');
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.setAttribute('aria-label', 'Share ' + pageTitle);
+  trigger.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"></path></svg><span>Share project</span>';
+  wrapper.appendChild(trigger);
+  content.appendChild(wrapper);
+
+  var dialog = document.createElement('dialog');
+  dialog.className = 'project-share-dialog';
+  dialog.setAttribute('aria-labelledby', 'project-share-title');
+  dialog.innerHTML = '<div class="project-share-dialog__inner"><button class="project-share-dialog__close" type="button" aria-label="Close share options">&times;</button><div class="project-share-dialog__intro"><span class="eyebrow">Share this project</span><h2 id="project-share-title"></h2><p></p></div><article class="project-share-preview"><img alt=""><div class="project-share-preview__copy"><span>HTECH DIGITAL CONCEPTS / PROJECT</span><h3></h3><p></p><small></small></div></article><div class="project-share-dialog__actions"><button class="project-share-dialog__action project-share-dialog__action--native" type="button" hidden>Share using your device <span aria-hidden="true">↗</span></button><a class="project-share-dialog__action" data-share-linkedin target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a class="project-share-dialog__action" data-share-facebook target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a><a class="project-share-dialog__action" data-share-whatsapp target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a><a class="project-share-dialog__action" data-share-x target="_blank" rel="noopener noreferrer">Post on X <span aria-hidden="true">↗</span></a><button class="project-share-dialog__action project-share-dialog__action--copy" type="button"><span>Copy project link</span><span aria-hidden="true">⧉</span></button></div><p class="project-share-dialog__status" role="status" aria-live="polite"></p></div>';
+  document.body.appendChild(dialog);
+
+  var close = dialog.querySelector('.project-share-dialog__close');
+  var native = dialog.querySelector('.project-share-dialog__action--native');
+  var copy = dialog.querySelector('.project-share-dialog__action--copy');
+  var status = dialog.querySelector('.project-share-dialog__status');
+  var previewImage = dialog.querySelector('.project-share-preview img');
+  dialog.querySelector('#project-share-title').textContent = 'Share ' + pageTitle;
+  dialog.querySelector('.project-share-dialog__intro p').textContent = 'Give someone a quick, visual introduction to this project.';
+  dialog.querySelector('.project-share-preview__copy h3').textContent = pageTitle;
+  dialog.querySelector('.project-share-preview__copy p').textContent = pageDescription;
+  dialog.querySelector('.project-share-preview__copy small').textContent = hostname;
+  previewImage.src = shareImage;
+  previewImage.alt = shareAlt;
+
+  var encodedUrl = encodeURIComponent(shareUrl);
+  dialog.querySelector('[data-share-linkedin]').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodedUrl;
+  dialog.querySelector('[data-share-facebook]').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl;
+  dialog.querySelector('[data-share-whatsapp]').href = 'https://wa.me/?text=' + encodeURIComponent(pageTitle + ' — ' + shareUrl);
+  dialog.querySelector('[data-share-x]').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(pageTitle) + '&url=' + encodedUrl;
+  if (navigator.share) native.hidden = false;
+
+  trigger.addEventListener('click', function () {
+    status.textContent = '';
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+    close.focus();
+  });
+  close.addEventListener('click', function () {
+    if (typeof dialog.close === 'function') dialog.close(); else dialog.removeAttribute('open');
+  });
+  dialog.addEventListener('click', function (event) {
+    if (event.target === dialog) {
+      if (typeof dialog.close === 'function') dialog.close(); else dialog.removeAttribute('open');
+    }
+  });
+  dialog.addEventListener('close', function () { trigger.focus(); });
+  copy.addEventListener('click', function () {
+    var operation = navigator.clipboard && navigator.clipboard.writeText
+      ? navigator.clipboard.writeText(shareUrl)
+      : Promise.reject(new Error('Clipboard API unavailable'));
+    operation.catch(function () {
+      var field = document.createElement('textarea');
+      field.value = shareUrl;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      var copied = document.execCommand('copy');
+      field.remove();
+      if (!copied) throw new Error('Copy unavailable');
+    }).then(function () {
+      copy.querySelector('span').textContent = 'Link copied';
+      status.textContent = 'Project link copied. The preview image and description are configured for social shares.';
+    }).catch(function () {
+      status.textContent = 'Copy is unavailable here. Copy the project address from your browser instead.';
+    });
+  });
+  native.addEventListener('click', function () {
+    if (!navigator.share) return;
+    navigator.share({ title: pageTitle, text: pageDescription, url: shareUrl }).then(function () {
+      status.textContent = 'Thanks for sharing this project.';
+    }).catch(function (error) {
+      if (error && error.name !== 'AbortError') status.textContent = 'Choose a social platform below to share this project.';
+    });
+  });
+})();
+
 /* Portfolio: native sharing, platform links, and reliable copy fallback. */
 (function () {
   var dialog = document.getElementById('portfolio-share-dialog');
