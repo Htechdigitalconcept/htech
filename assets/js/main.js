@@ -514,8 +514,10 @@
         trigger.querySelectorAll('.portfolio-card__media img').forEach(function (img) {
           addGallerySlide(img.getAttribute('src'), img.getAttribute('alt') || title + ' project screenshot ' + (gallerySlides.length + 1));
         });
-        (trigger.getAttribute('data-project-gallery') || '').split('|').forEach(function (source) {
-          addGallerySlide(source.trim(), title + ' project gallery image ' + (gallerySlides.length + 1));
+        var extraGallerySources = (trigger.getAttribute('data-project-gallery') || '').split('|');
+        var extraGalleryAlts = (trigger.getAttribute('data-project-gallery-alt') || '').split('|');
+        extraGallerySources.forEach(function (source, index) {
+          addGallerySlide(source.trim(), extraGalleryAlts[index] || title + ' project gallery image ' + (gallerySlides.length + 1));
         });
         if (!image && gallerySlides.length) image = gallerySlides[0].src;
         if (gallerySlides.length) {

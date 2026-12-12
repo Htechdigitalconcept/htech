@@ -35,6 +35,16 @@ for (const page of ['portfolio.html', 'index.html']) {
     assert(card.includes('data-project-image-fit="contain"'), `${title} popup should fit the mobile screen without cropping.`);
     assert(fs.existsSync(path.join(root, mobile)), `Missing mobile project screen for ${title}.`);
   }
+  const projectCards = [...html.matchAll(/<article\b[\s\S]*?<\/article>/g)].map((match) => match[0]);
+  for (const card of projectCards) {
+    const gallery = card.match(/data-project-gallery="([^"]+)"/);
+    const descriptions = card.match(/data-project-gallery-alt="([^"]+)"/);
+    if (!gallery) continue;
+    const images = gallery[1].split('|');
+    const alts = (descriptions ? descriptions[1] : '').split('|');
+    assert.equal(images.length, alts.length, 'Each project gallery screenshot should have a matching accessible description.');
+    for (const image of images) assert(fs.existsSync(path.join(root, image)), `Missing popup gallery image: ${image}`);
+  }
 }
 assert(css.includes('.portfolio-card__img{position:absolute;inset:0;width:100%;height:100%;padding:8px;object-fit:contain;'), 'Every portfolio thumbnail and hover image must fit the frame instead of zoom-cropping.');
 assert(css.includes('.project-dialog__media--contain img') && css.includes('object-fit:contain'), 'Popup screenshots should display fully within the image panel.');
