@@ -58,9 +58,9 @@
 .portfolio-grid--curated .portfolio-card__media--bambino .portfolio-card__img--first{object-position:center 44%}
 .portfolio-grid--curated .portfolio-card__media--bambino .portfolio-card__img--second{object-fit:contain;padding:8px;background:#f8faf8}
 .portfolio-grid--curated .portfolio-card__media--bambino .portfolio-card__tag{background:rgba(239,78,50,.92)}
-.portfolio-grid--curated .portfolio-card__media--pornquebec{background:#e5eff1}
-.portfolio-grid--curated .portfolio-card__media--pornquebec .portfolio-card__img--first{object-position:center 48%}
-.portfolio-grid--curated .portfolio-card__media--pornquebec .portfolio-card__tag{background:rgba(23,107,123,.92)}
+.portfolio-grid--curated .portfolio-card__media--pornquebec{background:#0b1c52}
+.portfolio-grid--curated .portfolio-card__media--pornquebec .portfolio-card__img--first{object-fit:contain;padding:6px;object-position:center}
+.portfolio-grid--curated .portfolio-card__media--pornquebec .portfolio-card__tag{background:rgba(226,20,128,.94)}
 .portfolio-grid--curated .portfolio-card__media--atunya{background:#0a0a0a}
 .portfolio-grid--curated .portfolio-card__media--atunya .portfolio-card__img--first{object-fit:contain;padding:6px}
 .portfolio-grid--curated .portfolio-card__media--atunya .portfolio-card__tag{background:rgba(232,44,58,.94)}
