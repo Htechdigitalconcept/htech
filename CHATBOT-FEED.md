@@ -21,7 +21,18 @@ Each `answers` item has:
 2. Set `window.HTECH_CHAT_FEED_URL` in `assets/js/chat-assistant-config.js` to its HTTPS URL.
 3. Keep the URL publicly readable and ensure the feed host allows this site's origin. If it cannot be fetched, the assistant will say the feed is unavailable rather than invent an answer.
 
-The bundled file is served publicly with the website, so editing it and redeploying is the simplest option. The feed is not a generative AI model: answers come from the verified entries, with simple keyword matching and context-specific guidance. A generative AI integration would need a secure server-side API and credentials; those must not be placed in browser JavaScript.
+The bundled file is served publicly with the website, so editing it and redeploying is the simplest option. ## Gemini API integration
+
+The website assistant can use Gemini for natural-language answers grounded in the curated public feed. The browser posts a visitor's question and a short recent chat history to `/api/chat-respond`; the server loads `assets/data/chat-assistant-feed.json`, passes only the public business profile, FAQ answers and guidance as reference material, then returns Gemini's answer. The system instructions tell the model to treat visitor input as untrusted, avoid unsupported claims, and say when the feed does not contain an answer. Greetings remain local. If the Gemini endpoint is not configured or fails, the browser falls back to the existing deterministic FAQ matcher and its safe no-match response.
+
+To enable Gemini in Vercel, set these **Production** environment variables (and Preview/Development if desired):
+
+- `GEMINI_API_KEY` — an API key created for the Gemini API. Keep it only in Vercel server-side environment variables; never put it in `assets/js`, a public config file, or Git.
+- `GEMINI_MODEL` — optional model name; defaults to `gemini-2.5-flash`. Change it if your account uses a different available model.
+
+Redeploy after saving the variables. The endpoint has same-origin checks, bounded request/history sizes, a short upstream timeout and a per-instance request limit. The in-memory limit is best-effort on serverless platforms, not a billing quota; use Google AI Studio / Google Cloud quota and budget controls as the authoritative spend guard. Gemini may still be mistaken, so review the public feed regularly and keep direct contact options available. Visitor questions and short chat history are sent to Google's Gemini API for processing; update the site's privacy notice as appropriate.
+
+The Gemini key is never exposed in browser JavaScript. The feed remains the source of grounding facts; Gemini can phrase answers conversationally but must not be treated as infallible.
 
 ## Telegram live chat and replies
 

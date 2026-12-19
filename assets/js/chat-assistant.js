@@ -183,6 +183,25 @@
       bubble.textContent = text;
       messages.appendChild(bubble);
       messages.scrollTop = messages.scrollHeight;
+      return bubble;
+    }
+
+    function askGemini(question) {
+      var history = transcript.slice(0, -1).slice(-8).map(function (entry) {
+        return { role: entry.who === 'user' ? 'user' : 'assistant', text: entry.text };
+      });
+      return root.fetch('/api/chat-respond', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: question, context: context, history: history })
+      }).then(function (response) {
+        return response.json().catch(function () { return {}; }).then(function (data) {
+          if (!response.ok || !data || typeof data.answer !== 'string' || !data.answer.trim()) {
+            throw new Error((data && data.code) || 'assistant_unavailable');
+          }
+          return data.answer.trim();
+        });
+      });
     }
 
     function pollOwnerReplies() {
@@ -250,11 +269,20 @@
       transcript.push({ who: 'user', text: text });
       context = (context + ' ' + text).trim().slice(-1800);
       updateContactLinks();
-      var reply = feed ? buildReply(text, context, feed) : 'I’m loading Htech’s information. Please try again in a moment, or contact Ademola directly below.';
-      addMessage(reply, 'assistant');
-      transcript.push({ who: 'assistant', text: reply });
-      updateContactLinks();
-      messages.scrollTop = messages.scrollHeight;
+      var pending = addMessage('Let me check that for you…', 'assistant');
+      pending.setAttribute('aria-busy', 'true');
+      var fallback = buildReply(text, context, feed || { answers: [] });
+      var answerPromise = isGreeting(text) ? Promise.resolve(fallback) : askGemini(text).catch(function (error) {
+        if (root.console && root.console.warn) root.console.warn('Gemini assistant request failed; using the verified FAQ fallback.', error);
+        return fallback;
+      });
+      answerPromise.then(function (reply) {
+        pending.textContent = reply;
+        pending.removeAttribute('aria-busy');
+        transcript.push({ who: 'assistant', text: reply });
+        updateContactLinks();
+        messages.scrollTop = messages.scrollHeight;
+      });
     }
 
     launcher.addEventListener('click', function () { setOpen(launcher.getAttribute('aria-expanded') !== 'true'); });
