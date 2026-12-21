@@ -15,7 +15,7 @@ const projects = articles.map((article) => {
   const tags = parseAttr(article, 'data-project-tags').split(',').map((tag) => tag.trim()).filter(Boolean);
   return { article, href, title, category, tags, group: parseAttr(article, 'data-cat') };
 });
-assert.equal(projects.length, 19, 'All existing portfolio items should be tagged for related-work matching.');
+assert.equal(projects.length, 20, 'All portfolio items should be tagged for related-work matching.');
 assert(projects.every((project) => project.href && project.title && project.category && project.tags.length), 'Every project needs a destination, category key and useful tags.');
 assert.equal(new Set(projects.map((project) => project.href)).size, projects.length, 'Each related-work item should have its own project destination.');
 for (const project of projects) {
