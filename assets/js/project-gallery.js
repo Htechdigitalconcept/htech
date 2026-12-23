@@ -157,7 +157,13 @@
         button.classList.toggle('is-active', i === current);
         button.setAttribute('aria-current', i === current ? 'true' : 'false');
       });
-      if (thumbButtons[current]) thumbButtons[current].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+      // Scroll only the thumbnail strip: scrollIntoView would also move the page, skipping the case-study intro on load.
+      if (thumbButtons[current]) {
+        const strip = thumbs.getBoundingClientRect();
+        const thumb = thumbButtons[current].getBoundingClientRect();
+        const offset = thumb.left < strip.left ? thumb.left - strip.left : Math.max(0, thumb.right - strip.right);
+        if (offset) thumbs.scrollBy({ left: offset, behavior: 'smooth' });
+      }
       if (dialog.open) {
         viewer.scrollTop = 0;
         viewerImage.src = slide.src;
