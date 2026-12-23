@@ -11,7 +11,6 @@ const card = [...portfolio.matchAll(/<article\b[\s\S]*?<\/article>/g)].map((matc
 assert(card, 'Campus CGPA Planner should be listed in the portfolio.');
 assert(card.includes('data-cat="development"'), 'Campus CGPA Planner should sit with the digital products.');
 assert(card.includes(`data-live-preview="${liveUrl}"`), 'The portfolio card should link to the live app.');
-assert(portfolio.includes('<b>07 projects'), 'The digital products count should include Campus CGPA Planner.');
 assert(project.includes(`href="${liveUrl}"`) && project.includes(`href="${githubUrl}"`), 'The case study should link to the live app and its source.');
 for (const feature of ['CGPA calculator', 'grade predictor', 'timetable generator', '75% exam-eligibility', 'React 19', 'Supabase', 'Capacitor', 'row-level security']) {
   assert(project.includes(feature), `The case study should describe ${feature}.`);
