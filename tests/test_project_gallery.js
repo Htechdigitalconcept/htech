@@ -4,7 +4,7 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 const pages = [
-  'atunya-performance.html', 'bambino.html', 'bbn-international.html', 'daphne-lab.html',
+  'atunya-performance.html', 'bambino.html', 'bbn-international.html', 'campus-planner.html', 'daphne-lab.html',
   'dj-nito.html', 'esko-wheels.html', 'gymshark.html', 'lunaya.html', 'nonem.html', 'pornquebec.html',
   'snapscan-ai.html', 'therapy-legal.html', 'therapy-practice.html', 'wedding-photography.html'
 ];
@@ -31,4 +31,5 @@ for (const behavior of ['showModal', 'ArrowLeft', 'ArrowRight', 'touchstart', 't
   assert.ok(js.includes(behavior), `shared gallery supports ${behavior}`);
 }
 assert.match(js, /dialog\.addEventListener\('close'/, 'fullscreen close returns focus to the current image');
+assert.doesNotMatch(js, /\.scrollIntoView\(/, 'gallery should not scroll the page past the case-study intro on load');
 console.log('Shared project gallery regression checks passed.');
