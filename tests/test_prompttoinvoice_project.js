@@ -10,7 +10,7 @@ const card = cards.find((block) => block.includes('projects/prompttoinvoice.html
 
 assert(card, 'PromptToInvoice should be listed in the portfolio.');
 assert(card.includes('data-cat="development"'), 'PromptToInvoice should sit with the digital products.');
-assert(card.includes('data-project-order="24"'), 'PromptToInvoice should be the newest ordered portfolio project.');
+assert(card.includes('data-project-order="24"'), 'PromptToInvoice should retain ordered portfolio rank 24.');
 assert(!card.includes('data-live-preview='), 'Do not invent a live deployment URL for PromptToInvoice.');
 assert(project.includes(`href="${githubUrl}"`), 'The case study should link to the source repository.');
 for (const feature of ['Freelance Full-Stack Developer', 'Next.js, React, Node.js, Express, MongoDB, Mongoose, JWT, Google Gemini API, Tailwind CSS', 'aiInvoice.data', 'JSON.stringify(aiInvoice)', 'final validation in the client’s environment pending', 'not a client screenshot']) {
