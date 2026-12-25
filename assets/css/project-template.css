@@ -17,3 +17,11 @@
 .related-projects [hidden]{display:none!important}
 @media(max-width:900px){.project-template__gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.project-template__highlights,.project-template__gallery{grid-template-columns:1fr}.project-template__gallery img{max-height:560px}.related-projects .portfolio-grid--curated{grid-template-columns:1fr}}
+
+/* No-JS Bryant gallery: wide views, section shots and a natural-width mobile screen. */
+.project-template__gallery--bryant:not(.project-gallery){grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.project-template__gallery--bryant:not(.project-gallery) figure{overflow:visible}
+.project-template__gallery--bryant:not(.project-gallery) img{width:100%;height:auto;max-height:none;object-fit:initial}
+.project-template__gallery--bryant:not(.project-gallery) .project-template__shot--wide,.project-template__gallery--bryant:not(.project-gallery) .project-template__shot--full{grid-column:1/-1}
+.project-template__gallery--bryant:not(.project-gallery) .project-template__shot--mobile{grid-column:1/-1;max-width:390px;justify-self:center}
+@media(max-width:700px){.project-template__gallery--bryant:not(.project-gallery){grid-template-columns:1fr}.project-template__gallery--bryant:not(.project-gallery) img{max-height:none}}

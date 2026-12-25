@@ -1270,3 +1270,15 @@ body.gallery-open{overflow:hidden}
 .project-share-dialog__status{min-height:18px;margin:9px 0 0;color:#236a49;font-size:12px}
 @media(max-width:700px){.project-share-dialog__inner{padding:24px 18px}.project-share-dialog__actions{grid-template-columns:1fr}.project-share-dialog__action--native{grid-column:auto}.project-share-dialog__close{top:14px;right:14px}}
 @media(prefers-reduced-motion:reduce){.project-share__trigger,.project-share-dialog__action{transition:none}}
+
+/* Bryant screenshots keep their natural aspect ratio instead of a fixed mockup frame. */
+.portfolio-card__media--bryant,.portfolio-grid--curated .portfolio-card__media.portfolio-card__media--bryant{aspect-ratio:auto;height:auto;min-height:0;overflow:visible;background:#fff}
+.portfolio-card__media--bryant::after{display:none}
+.portfolio-card__media--bryant .portfolio-card__img--first{position:static;inset:auto;width:100%;height:auto;max-height:none;padding:0;object-fit:initial;opacity:1;transform:none}
+.portfolio-card__media--bryant .portfolio-card__img--second{display:none}
+.portfolio-card:hover .portfolio-card__media--bryant .portfolio-card__img--first,.portfolio-card:focus-within .portfolio-card__media--bryant .portfolio-card__img--first{opacity:1;transform:none}
+.hscroll__track .portfolio-card__media--bryant{height:auto;min-height:0}
+.project-dialog--natural{width:min(1100px,calc(100% - 32px))}
+.project-dialog--natural .project-dialog__inner{grid-template-columns:1fr;align-items:start}
+.project-dialog__media--natural{display:block;align-self:start;width:100%;min-height:0;max-height:70vh;overflow:auto;background:#fff}
+.project-dialog__media--natural img{position:static;inset:auto;width:auto;height:auto;max-width:100%;max-height:none;min-height:0;object-fit:initial;padding:0;margin:0 auto;background:#fff}

@@ -32,6 +32,9 @@ assert(project.includes('<span>Developer solution</span>'), 'The case study shou
 
 const images = [
   'bryant-desktop-hero.webp',
+  'bryant-desktop-amenities.webp',
+  'bryant-desktop-floor-plans.webp',
+  'bryant-desktop-features.webp',
   'bryant-full-page.webp',
   'bryant-mobile.webp',
 ];
@@ -45,9 +48,21 @@ for (const image of images) {
 const gallery = card.match(/data-project-gallery="([^"]+)"/);
 const descriptions = card.match(/data-project-gallery-alt="([^"]+)"/);
 assert(gallery && descriptions, 'The Bryant card should provide popup gallery descriptions.');
+assert.equal(gallery[1].split('|').length, 6, 'The Bryant popup should include six live-site screenshots.');
 assert.equal(gallery[1].split('|').length, descriptions[1].split('|').length, 'Every Bryant gallery image should have matching alt text.');
+assert(card.includes('data-project-image-fit="natural"'), 'The Bryant popup should preserve natural image proportions.');
+assert(card.includes('portfolio-card__media--bryant'), 'The Bryant card should use its natural-aspect display mode.');
+assert(project.includes('data-gallery-display="natural"'), 'The Bryant case study should use natural-aspect gallery display.');
+const mainScript = fs.readFileSync(path.join(root, 'assets/js/main.js'), 'utf8');
+const galleryScript = fs.readFileSync(path.join(root, 'assets/js/project-gallery.js'), 'utf8');
+const galleryCss = fs.readFileSync(path.join(root, 'assets/css/project-gallery.css'), 'utf8');
+const templateCss = fs.readFileSync(path.join(root, 'assets/css/project-template.css'), 'utf8');
+assert(mainScript.includes("trigger.getAttribute('data-project-image-fit') === 'natural'") && mainScript.includes('project-dialog__media--natural') && mainScript.includes("dialog.classList.toggle('project-dialog--natural'"), 'Popup rendering should support natural image display.');
+assert(galleryScript.includes("root.getAttribute('data-gallery-display') === 'natural'") && galleryScript.includes('project-gallery--natural'), 'The shared gallery should support natural image display.');
+assert(galleryCss.includes('.project-gallery--natural .project-gallery__stage img') && galleryCss.includes('max-height:none'), 'Natural gallery images should not be constrained to a forced height.');
+assert(templateCss.includes('.project-template__gallery--bryant:not(.project-gallery)') && templateCss.includes('object-fit:initial'), 'The no-JS Bryant gallery should preserve natural image proportions.');
 assert(card.includes('portfolio-card__img--second" src="images/bryant/bryant-mobile.webp"'), 'The portfolio hover treatment should include the mobile capture.');
 assert(project.includes('Full-page desktop capture'), 'The full-page live capture should have a useful caption.');
 assert(project.includes('Highmark Residential (public footer)'), 'The public site credit should remain transparent.');
 
-console.log('Bryant freelance WordPress role, developer solution, portfolio card, live link, case study, optimized captures and shared gallery verified.');
+console.log('Bryant freelance WordPress role, developer solution, six natural-aspect screenshots, portfolio card, live link, case study and shared gallery verified.');
