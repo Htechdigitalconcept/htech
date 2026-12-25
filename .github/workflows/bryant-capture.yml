@@ -61,6 +61,24 @@ jobs:
                 hideFixedText(/By clicking/i);
                 hideFixedText(/Elevated Living|Gift Card on Select Apartment Homes/i);
               });
+              await page.evaluate(() => {
+                for (const frame of document.querySelectorAll('iframe')) {
+                  const rect = frame.getBoundingClientRect();
+                  if (rect.width > 0 && rect.height > 0) frame.style.setProperty('display', 'none', 'important');
+                }
+                const hideShadowWidgets = root => {
+                  for (const el of root.querySelectorAll('*')) {
+                    if (!el.shadowRoot) continue;
+                    const text = el.shadowRoot.textContent || '';
+                    if (/Welcome to The Bryant Apartments|Ask me a question|Powered by AI/i.test(text)) {
+                      el.style.setProperty('display', 'none', 'important');
+                    }
+                    hideShadowWidgets(el.shadowRoot);
+                  }
+                };
+                hideShadowWidgets(document);
+              });
+              await page.addStyleTag({ content: 'iframe, [class*="chat" i], [id*="chat" i], [class*="chatbase" i], [id*="chatbase" i], [class*="chatthing" i], [id*="chatthing" i] { display: none !important; }' });
               await wait(1000);
               await page.screenshot({ path: path.join(process.env.GITHUB_WORKSPACE, 'images', 'bryant', `${name}.png`), fullPage });
               console.log(name, await page.title(), await page.evaluate(() => ({ width: innerWidth, height: innerHeight, scrollHeight: document.documentElement.scrollHeight })));
