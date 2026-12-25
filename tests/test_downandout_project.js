@@ -13,13 +13,20 @@ assert(card.includes('data-cat="design"'), 'Down & Out should sit with the websi
 assert(card.includes('data-project-order="25"'), 'Down & Out should be the newest ordered portfolio project.');
 assert(card.includes(`data-live-preview="${liveUrl}"`), 'The portfolio card should link to the live website.');
 assert(project.includes(`href="${liveUrl}"`), 'The case study should link to the live website.');
-for (const feature of ['sydney', 'general pest removal', 'rodent management', 'termite inspections', 'lawn mowing', 'wordpress', 'find + seek digital']) {
+for (const feature of ['sydney', 'general pest removal', 'rodent management', 'termite inspections', 'lawn mowing', 'wordpress', 'find + seek digital', 'macbook air', 'quote form', 'pet-safety']) {
   assert(project.toLowerCase().includes(feature), `The case study should describe: ${feature}.`);
 }
 assert(project.includes('Full-page desktop capture'), 'The full-page supplied capture should have a useful caption.');
 assert(project.includes('Find + Seek Digital (public footer)'), 'The visible public site credit should remain transparent.');
 assert(!project.includes('{{'), 'The case study should not contain template placeholders.');
-for (const image of fs.readdirSync(path.join(root, 'images/downandout'))) {
+const images = [
+  'downandout-desktop-hero.webp',
+  'downandout-quote-mobile.webp',
+  'downandout-pets-mobile.webp',
+  'downandout-mobile.webp',
+  'downandout-full-page.webp',
+];
+for (const image of images) {
   assert(project.includes(`../images/downandout/${image}`), `Screenshot should be used in the case study: ${image}`);
   assert(card.includes(`images/downandout/${image}`), `Screenshot should be used in the portfolio popup: ${image}`);
   assert(fs.statSync(path.join(root, 'images/downandout', image)).size < 400_000, `Screenshot should be optimized: ${image}`);
