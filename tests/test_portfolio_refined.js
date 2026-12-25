@@ -9,8 +9,8 @@ const design = html.slice(html.indexOf('id="design"'), html.indexOf('id="develop
 const digital = html.slice(html.indexOf('id="development"'), html.indexOf('class="section section--blue final-cta"'));
 assert(design && digital, 'Portfolio should have clear website and digital product sections.');
 assert.equal(count(/class="portfolio-card reveal[^\"]*" data-cat="design"/g, design), 15, 'All fifteen fully presented website projects should be grouped together in one grid.');
-assert.equal(count(/class="portfolio-card reveal[^\"]*" data-cat="development"/g, digital), 8, 'All eight digital product projects should be grouped together in one grid.');
-assert.equal(count(/class="portfolio-card__summary"/g, html), 23, 'Each portfolio card should have a concise project summary.');
+assert.equal(count(/class="portfolio-card reveal[^\"]*" data-cat="development"/g, digital), 9, 'All nine digital product projects should be grouped together in one grid.');
+assert.equal(count(/class="portfolio-card__summary"/g, html), 24, 'Each portfolio card should have a concise project summary.');
 assert(html.includes('data-live-preview="https://nonem.fr/"'), 'The NONEM case study should offer a live website preview.');
 assert(html.includes('data-live-preview="https://bbn-international.com/"'), 'The BBN case study should offer a live website preview.');
 assert(html.includes('<b>15 projects'), 'The portfolio category count should reflect the fourteen fully presented website projects.');
