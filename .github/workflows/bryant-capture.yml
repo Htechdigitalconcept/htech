@@ -1,0 +1,59 @@
+name: Capture Bryant live reference
+on:
+  push:
+    branches:
+      - arena/4f74e293-htech
+  workflow_dispatch:
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install browser tooling
+        run: |
+          mkdir -p "$RUNNER_TEMP/bryant-browser"
+          cd "$RUNNER_TEMP/bryant-browser"
+          npm init -y
+          npm install puppeteer@22.15.0
+          npx puppeteer browsers install chrome
+      - name: Capture the live homepage
+        working-directory: ${{ runner.temp }}/bryant-browser
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/bryant-capture"
+          node <<'NODE'
+          const puppeteer = require('puppeteer');
+          const path = require('path');
+          const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+          (async () => {
+            const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox'] });
+            const url = 'https://www.thebryantapartmentscharlotte.com/';
+            for (const [name, viewport, fullPage] of [
+              ['desktop-viewport', { width: 1440, height: 1000, deviceScaleFactor: 1 }, false],
+              ['desktop-full', { width: 1440, height: 1000, deviceScaleFactor: 1 }, true],
+              ['mobile-viewport', { width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true }, false],
+            ]) {
+              const page = await browser.newPage();
+              await page.setViewport(viewport);
+              const response = await page.goto(url, { waitUntil: 'networkidle2', timeout: 120000 });
+              if (!response || !response.ok()) throw new Error(`${name}: HTTP ${response && response.status()}`);
+              await wait(3000);
+              await page.evaluate(() => {
+                const buttons = [...document.querySelectorAll('button, a, [role="button"]')];
+                const close = buttons.find(el => /^(×|close|dismiss)$/i.test((el.textContent || el.getAttribute('aria-label') || '').trim()));
+                if (close) close.click();
+              });
+              await wait(500);
+              await page.screenshot({ path: path.join(process.env.GITHUB_WORKSPACE, 'bryant-capture', `${name}.png`), fullPage });
+              console.log(name, await page.title(), await page.evaluate(() => ({ width: innerWidth, height: innerHeight, scrollHeight: document.documentElement.scrollHeight })));
+              await page.close();
+            }
+            await browser.close();
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+      - name: Upload captures
+        uses: actions/upload-artifact@v4
+        with:
+          name: bryant-live-captures
+          path: bryant-capture/
+          if-no-files-found: error
+          retention-days: 2
