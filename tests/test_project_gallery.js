@@ -6,7 +6,7 @@ const root = path.join(__dirname, '..');
 const pages = [
   'atunya-performance.html', 'bambino.html', 'bbn-international.html', 'campus-planner.html', 'daphne-lab.html',
   'dj-nito.html', 'esko-wheels.html', 'gymshark.html', 'lunaya.html', 'nonem.html', 'pornquebec.html',
-  'smartresume.html', 'snapscan-ai.html', 'therapy-legal.html', 'therapy-practice.html', 'wedding-photography.html'
+  'prompttoinvoice.html', 'smartresume.html', 'snapscan-ai.html', 'therapy-legal.html', 'therapy-practice.html', 'wedding-photography.html'
 ];
 for (const page of pages) {
   const html = fs.readFileSync(path.join(root, 'projects', page), 'utf8');

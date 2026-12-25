@@ -46,8 +46,8 @@ const cards = Array.from(portfolio.matchAll(/<article\b([^>]*data-project-order=
 assert(cards.length >= 18, 'Every website and digital product should be represented in the ordered project feed.');
 const orders = cards.map((card) => Number(card[2]));
 assert.equal(new Set(orders).size, orders.length, 'Portfolio recency order values should be unique.');
-assert.equal(Math.max(...orders), 23, 'The newest project should have the highest recency rank.');
-assert(cards.some((card) => card[3].includes('projects/smartresume.html') && Number(card[2]) === 23), 'SmartResume should be the newest portfolio update.');
+assert.equal(Math.max(...orders), 24, 'The newest project should have the highest recency rank.');
+assert(cards.some((card) => card[3].includes('projects/prompttoinvoice.html') && Number(card[2]) === 24), 'PromptToInvoice should be the newest portfolio update.');
 assert(cards.some((card) => card[3].includes('projects/atunya-performance.html') && Number(card[2]) === 19), 'Atunya should retain the preceding portfolio rank.');
 assert(homepage.includes('Latest projects') && homepage.includes('seven most recently added projects'), 'The homepage should identify its automatically updated latest-projects selection.');
 assert(script.includes("fetch('portfolio.html'") && script.includes("data-project-order"), 'The homepage should hydrate project cards from the ordered portfolio source.');
