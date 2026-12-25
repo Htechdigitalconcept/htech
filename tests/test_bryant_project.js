@@ -11,7 +11,7 @@ const card = cards.find((block) => block.includes('projects/bryant.html'));
 
 assert(card, 'The Bryant Apartments Charlotte should be listed in the portfolio.');
 assert(card.includes('data-cat="design"'), 'The Bryant should sit with the website projects.');
-assert(card.includes('data-project-order="26"'), 'The Bryant should be the newest ordered portfolio project.');
+assert(card.includes('data-project-order="26"'), 'The Bryant should retain its ordered portfolio rank.');
 assert(card.includes('data-project-category-key="real-estate"'), 'The Bryant should use a real-estate taxonomy.');
 assert(card.includes('data-project-tags="website,wordpress,real-estate,apartments,property,local-business"'), 'The Bryant should include the WordPress related-project tag.');
 assert(card.includes('data-project-category="Apartment community · Freelance WordPress website"'), 'The card should identify the freelance WordPress work.');
