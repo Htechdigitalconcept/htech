@@ -47,7 +47,9 @@ for (const page of ['portfolio.html', 'index.html']) {
   }
 }
 assert(css.includes('.portfolio-card__img{position:absolute;inset:0;width:100%;height:100%;padding:8px;object-fit:contain;'), 'Every portfolio thumbnail and hover image must fit the frame instead of zoom-cropping.');
+assert(css.includes('.project-dialog__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}'), 'Popup screenshots should default to fitting the full image without cropping.');
 assert(css.includes('.project-dialog__media--contain img') && css.includes('object-fit:contain'), 'Popup screenshots should display fully within the image panel.');
+assert.match(css, /\.project-dialog__media--contain img\{[^}]*width:auto;height:auto;max-width:100%;max-height:min\(56vh,520px\);min-height:0;[^}]*object-fit:contain/, 'Popup screenshots should fit naturally without a forced height.');
 assert(script.includes("trigger.querySelectorAll('.portfolio-card__media img')") && script.includes('renderGallery(galleryIndex + 1)'), 'Popup gallery should slide through each project card image.');
 assert(script.includes('galleryCounter.textContent') && script.includes('galleryTouchX'), 'Popup gallery should show slide position and support touch swiping.');
 assert(script.includes('projectShareLinkedIn.href') && script.includes('projectShareFacebook.href') && script.includes('projectShareWhatsApp.href'), 'Project popup share icons should open correctly addressed social share links.');
