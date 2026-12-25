@@ -30,3 +30,13 @@
 .project-gallery__lightbox-close:focus-visible,.project-gallery__lightbox-arrow:focus-visible{outline:3px solid #ffd43b;outline-offset:3px}
 @media(max-width:760px){.project-gallery>.case-gallery__head,.project-gallery>.dj-nito-gallery__heading,.project-gallery>.lunaya-gallery__heading{grid-template-columns:1fr}.project-gallery__stage{height:62vh;min-height:320px;border-radius:13px}.project-gallery__stage img{padding:9px}.project-gallery__stage img.is-fullpage{padding:0}.project-gallery__arrow{width:40px;height:40px}.project-gallery__arrow--previous{left:10px}.project-gallery__arrow--next{right:10px}.project-gallery__count{top:10px;right:10px}.project-gallery__thumb{flex-basis:94px;height:72px}.project-gallery__zoom-hint{bottom:10px;left:10px;font-size:8px}.project-gallery__lightbox{padding:56px 8px 12px}.project-gallery__lightbox-stage{height:calc(100vh - 90px);height:calc(100dvh - 90px)}.project-gallery__lightbox-close{top:8px;right:10px;width:40px;height:40px}.project-gallery__lightbox-arrow{width:38px;height:38px}.project-gallery__lightbox-arrow--previous{left:7px}.project-gallery__lightbox-arrow--next{right:7px}}
 @media(prefers-reduced-motion:reduce){.project-gallery__arrow,.project-gallery__thumb,.project-gallery__stage img,.project-gallery__lightbox-close,.project-gallery__lightbox-arrow{transition:none}}
+
+/* Natural display mode preserves every screenshot's aspect ratio and scrolls long captures. */
+.project-gallery--natural .project-gallery__stage{display:block;height:auto;max-height:80vh;min-height:0;overflow:auto;background:#fff}
+.project-gallery--natural .project-gallery__image-open{display:block;width:100%;height:auto;min-height:0}
+.project-gallery--natural .project-gallery__stage img,.project-gallery--natural .project-gallery__stage img.is-fullpage{width:auto;height:auto;max-width:100%;max-height:none;margin:0 auto;padding:0;object-fit:initial}
+.project-gallery--natural .project-gallery__thumb{height:auto;min-height:82px;overflow:visible}
+.project-gallery--natural .project-gallery__thumb img{width:auto;height:auto;max-width:100%;max-height:82px;object-fit:initial}
+.project-gallery--natural .project-gallery__lightbox-stage{display:block;height:auto;max-height:calc(100vh - 92px);max-height:calc(100dvh - 92px);min-height:0;overflow:auto}
+.project-gallery--natural .project-gallery__lightbox-stage img,.project-gallery--natural .project-gallery__lightbox-stage img.is-fullpage{width:auto;height:auto;max-width:100%;max-height:none;margin:0 auto;object-fit:initial}
+@media(max-width:760px){.project-gallery--natural .project-gallery__stage{max-height:75vh}.project-gallery--natural .project-gallery__thumb{min-height:72px}.project-gallery--natural .project-gallery__thumb img{max-height:72px}}

@@ -520,12 +520,17 @@
           addGallerySlide(source.trim(), extraGalleryAlts[index] || title + ' project gallery image ' + (gallerySlides.length + 1));
         });
         if (!image && gallerySlides.length) image = gallerySlides[0].src;
+        var naturalDisplay = trigger.getAttribute('data-project-image-fit') === 'natural' && gallerySlides.length > 0;
+        dialog.classList.toggle('project-dialog--natural', naturalDisplay);
+        dialogMedia.classList.toggle('project-dialog__media--natural', naturalDisplay);
         if (gallerySlides.length) {
           dialogMedia.hidden = false;
-          dialogMedia.classList.add('project-dialog__media--contain');
+          if (naturalDisplay) dialogMedia.classList.remove('project-dialog__media--contain');
+          else dialogMedia.classList.add('project-dialog__media--contain');
           renderGallery(0);
         } else {
           dialogMedia.hidden = true;
+          dialogMedia.classList.remove('project-dialog__media--natural');
           dialogMedia.classList.remove('project-dialog__media--contain');
           dialogImage.removeAttribute('src');
           galleryPrevious.hidden = true;

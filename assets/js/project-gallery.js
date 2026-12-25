@@ -47,6 +47,7 @@
     const intro = root.querySelector(introSelector)?.cloneNode(true) || null;
     const slug = root.id || `project-gallery-${galleryNumber + 1}`;
     root.classList.add('project-gallery');
+    if (root.getAttribute('data-gallery-display') === 'natural') root.classList.add('project-gallery--natural');
     root.replaceChildren();
     if (intro) root.append(intro);
 
