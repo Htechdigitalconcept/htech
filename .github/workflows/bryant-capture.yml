@@ -79,6 +79,37 @@ jobs:
                 hideShadowWidgets(document);
               });
               await page.addStyleTag({ content: 'iframe, [class*="chat" i], [id*="chat" i], [class*="chatbase" i], [id*="chatbase" i], [class*="chatthing" i], [id*="chatthing" i] { display: none !important; }' });
+              const widgetCandidates = await page.evaluate(() => {
+                const candidates = [];
+                const inspect = root => {
+                  for (const el of root.querySelectorAll('*')) {
+                    if (el.shadowRoot) inspect(el.shadowRoot);
+                    const style = getComputedStyle(el);
+                    const rect = el.getBoundingClientRect();
+                    const inLowerLeftWidgetCorner = style.position === 'fixed' &&
+                      rect.width >= 20 && rect.width <= 120 && rect.height >= 20 && rect.height <= 120 &&
+                      rect.left <= 60 && rect.right <= 140 &&
+                      rect.top >= innerHeight - 160 && rect.bottom >= innerHeight - 60;
+                    if (inLowerLeftWidgetCorner) {
+                      candidates.push({ tag: el.tagName, id: el.id, class: String(el.className || ''), text: (el.textContent || '').trim().slice(0, 100), rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height } });
+                      el.style.setProperty('display', 'none', 'important');
+                    }
+                  }
+                };
+                inspect(document);
+                return candidates;
+              });
+              console.log(name, 'lower-left fixed candidates', JSON.stringify(widgetCandidates));
+              await page.mouse.move(2, 200);
+              await page.evaluate(() => {
+                if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+                window.scrollTo(0, 0);
+                for (const el of document.querySelectorAll('[aria-expanded="true"]')) {
+                  const label = `${el.textContent || ''} ${el.getAttribute('aria-label') || ''} ${el.id || ''} ${el.className || ''}`;
+                  if (/find your home|main menu|navigation|menu/i.test(label)) el.setAttribute('aria-expanded', 'false');
+                }
+              });
+              await page.addStyleTag({ content: 'header ul ul, header [class*="sub-menu" i], header [class*="submenu" i], header [class*="dropdown-menu" i] { display: none !important; }' });
               await wait(1000);
               await page.screenshot({ path: path.join(process.env.GITHUB_WORKSPACE, 'images', 'bryant', `${name}.png`), fullPage });
               console.log(name, await page.title(), await page.evaluate(() => ({ width: innerWidth, height: innerHeight, scrollHeight: document.documentElement.scrollHeight })));
