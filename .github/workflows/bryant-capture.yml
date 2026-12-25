@@ -1,14 +1,15 @@
 name: Capture Bryant live reference
 on:
-  push:
-    branches:
-      - arena/4f74e293-htech
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   capture:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Install browser tooling
         run: |
           mkdir -p "$RUNNER_TEMP/bryant-browser"
@@ -19,7 +20,7 @@ jobs:
       - name: Capture the live homepage
         working-directory: ${{ runner.temp }}/bryant-browser
         run: |
-          mkdir -p "$GITHUB_WORKSPACE/bryant-capture"
+          mkdir -p "$GITHUB_WORKSPACE/images/bryant"
           node <<'NODE'
           const puppeteer = require('puppeteer');
           const path = require('path');
@@ -43,17 +44,18 @@ jobs:
                 if (close) close.click();
               });
               await wait(500);
-              await page.screenshot({ path: path.join(process.env.GITHUB_WORKSPACE, 'bryant-capture', `${name}.png`), fullPage });
+              await page.screenshot({ path: path.join(process.env.GITHUB_WORKSPACE, 'images', 'bryant', `${name}.png`), fullPage });
               console.log(name, await page.title(), await page.evaluate(() => ({ width: innerWidth, height: innerHeight, scrollHeight: document.documentElement.scrollHeight })));
               await page.close();
             }
             await browser.close();
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
-      - name: Upload captures
-        uses: actions/upload-artifact@v4
-        with:
-          name: bryant-live-captures
-          path: bryant-capture/
-          if-no-files-found: error
-          retention-days: 2
+      - name: Commit captures to the current branch
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/bryant
+          git commit -m "Capture Bryant live website screenshots"
+          git push origin HEAD:arena/4f74e293-htech
