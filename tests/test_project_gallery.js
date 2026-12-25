@@ -27,6 +27,11 @@ for (const page of fs.readdirSync(path.join(root, 'projects')).filter((name) => 
 }
 
 const js = fs.readFileSync(path.join(root, 'assets/js/project-gallery.js'), 'utf8');
+const galleryCss = fs.readFileSync(path.join(root, 'assets/css/project-gallery.css'), 'utf8');
+const templateCss = fs.readFileSync(path.join(root, 'assets/css/project-template.css'), 'utf8');
+assert.match(galleryCss, /\.project-gallery__stage img\{[^}]*width:auto;height:auto;max-width:100%;max-height:100%;[^}]*object-fit:contain/, 'Gallery images should scale to fit without forced dimensions.');
+assert.match(galleryCss, /\.project-gallery__stage img\.is-fullpage\{[^}]*height:auto;max-width:none;max-height:none/, 'Full-page captures should retain their natural height and remain scrollable.');
+assert.match(templateCss, /\.project-template__gallery img\{[^}]*width:100%;height:auto;max-height:none;[^}]*object-fit:contain/, 'Fallback gallery images should preserve their natural aspect ratio.');
 for (const behavior of ['showModal', 'ArrowLeft', 'ArrowRight', 'touchstart', 'touchend', 'aria-label', 'data-fullpage']) {
   assert.ok(js.includes(behavior), `shared gallery supports ${behavior}`);
 }
