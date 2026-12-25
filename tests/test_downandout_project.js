@@ -10,7 +10,7 @@ const card = cards.find((block) => block.includes('projects/downandout.html'));
 
 assert(card, 'Down & Out Pest Control should be listed in the portfolio.');
 assert(card.includes('data-cat="design"'), 'Down & Out should sit with the website projects.');
-assert(card.includes('data-project-order="25"'), 'Down & Out should be the newest ordered portfolio project.');
+assert(card.includes('data-project-order="25"'), 'Down & Out should retain ordered portfolio rank 25.');
 assert(card.includes(`data-live-preview="${liveUrl}"`), 'The portfolio card should link to the live website.');
 assert(project.includes(`href="${liveUrl}"`), 'The case study should link to the live website.');
 for (const feature of ['sydney', 'general pest removal', 'rodent management', 'termite inspections', 'lawn mowing', 'wordpress', 'find + seek digital', 'macbook air', 'quote form', 'pet-safety']) {
