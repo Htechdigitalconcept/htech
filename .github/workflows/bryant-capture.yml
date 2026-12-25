@@ -40,10 +40,28 @@ jobs:
               await wait(3000);
               await page.evaluate(() => {
                 const buttons = [...document.querySelectorAll('button, a, [role="button"]')];
+                const reject = buttons.find(el => /^reject all$/i.test((el.textContent || '').trim()));
+                if (reject) reject.click();
                 const close = buttons.find(el => /^(×|close|dismiss)$/i.test((el.textContent || el.getAttribute('aria-label') || '').trim()));
                 if (close) close.click();
+                const hideFixedText = pattern => {
+                  for (const el of document.querySelectorAll('body *')) {
+                    if (!pattern.test(el.textContent || '')) continue;
+                    let node = el;
+                    while (node && node !== document.body) {
+                      if (getComputedStyle(node).position === 'fixed') {
+                        node.style.setProperty('display', 'none', 'important');
+                        break;
+                      }
+                      node = node.parentElement;
+                    }
+                  }
+                };
+                hideFixedText(/Welcome to The Bryant Apartments/i);
+                hideFixedText(/By clicking/i);
+                hideFixedText(/Elevated Living|Gift Card on Select Apartment Homes/i);
               });
-              await wait(500);
+              await wait(1000);
               await page.screenshot({ path: path.join(process.env.GITHUB_WORKSPACE, 'images', 'bryant', `${name}.png`), fullPage });
               console.log(name, await page.title(), await page.evaluate(() => ({ width: innerWidth, height: innerHeight, scrollHeight: document.documentElement.scrollHeight })));
               await page.close();
