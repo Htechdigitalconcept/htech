@@ -11,7 +11,7 @@ const card = cards.find((block) => block.includes('projects/nashionista.html'));
 
 assert(card, 'Nashionista Property Management should be listed in the portfolio.');
 assert(card.includes('data-cat="design"'), 'Nashionista should sit with the website projects.');
-assert(card.includes('data-project-order="28"'), 'Nashionista should be the newest ordered portfolio project.');
+assert(card.includes('data-project-order="28"'), 'Nashionista should retain its ordered portfolio rank.');
 assert(card.includes('data-project-category-key="real-estate"'), 'Nashionista should use a real-estate taxonomy.');
 assert(card.includes('data-project-tags="website,wordpress,real-estate,property-management,nashville,vacation-rentals,residential-rentals,tenant-support"'), 'Nashionista should include WordPress and property related-project tags.');
 assert(card.includes('Freelance WordPress website'), 'The card should identify the freelance WordPress work.');

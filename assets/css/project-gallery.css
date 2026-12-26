@@ -40,3 +40,6 @@
 .project-gallery--natural .project-gallery__lightbox-stage{display:block;height:auto;max-height:calc(100vh - 92px);max-height:calc(100dvh - 92px);min-height:0;overflow:auto}
 .project-gallery--natural .project-gallery__lightbox-stage img,.project-gallery--natural .project-gallery__lightbox-stage img.is-fullpage{width:auto;height:auto;max-width:100%;max-height:none;margin:0 auto;object-fit:initial}
 @media(max-width:760px){.project-gallery--natural .project-gallery__stage{max-height:75vh}.project-gallery--natural .project-gallery__thumb{min-height:72px}.project-gallery--natural .project-gallery__thumb img{max-height:72px}}
+
+/* MyPrefabHomes viewport captures can flow with the page instead of hiding part of a phone screen. */
+.project-template__gallery--myprefabhomes.project-gallery--natural .project-gallery__stage{max-height:none;overflow:visible}

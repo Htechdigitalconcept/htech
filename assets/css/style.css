@@ -1294,6 +1294,14 @@ body.gallery-open{overflow:hidden}
 .portfolio-card__media--nashionista .portfolio-card__img--second{display:none}
 .portfolio-card:hover .portfolio-card__media--nashionista .portfolio-card__img--first,.portfolio-card:focus-within .portfolio-card__media--nashionista .portfolio-card__img--first{opacity:1;transform:none}
 .hscroll__track .portfolio-card__media--nashionista{height:auto;min-height:0}
+
+/* MyPrefabHomes screenshots keep their natural aspect ratio on the card. */
+.portfolio-card__media--myprefabhomes,.portfolio-grid--curated .portfolio-card__media.portfolio-card__media--myprefabhomes{aspect-ratio:auto;height:auto;min-height:0;overflow:visible;background:#fff}
+.portfolio-card__media--myprefabhomes::after{display:none}
+.portfolio-card__media--myprefabhomes .portfolio-card__img--first{position:static;inset:auto;width:100%;height:auto;max-height:none;padding:0;object-fit:initial;opacity:1;transform:none}
+.portfolio-card__media--myprefabhomes .portfolio-card__img--second{display:none}
+.portfolio-card:hover .portfolio-card__media--myprefabhomes .portfolio-card__img--first,.portfolio-card:focus-within .portfolio-card__media--myprefabhomes .portfolio-card__img--first{opacity:1;transform:none}
+.hscroll__track .portfolio-card__media--myprefabhomes{height:auto;min-height:0}
 .project-dialog--natural{width:min(1100px,calc(100% - 32px))}
 .project-dialog--natural .project-dialog__inner{grid-template-columns:1fr;align-items:start}
 .project-dialog__media--natural{display:block;align-self:start;width:100%;min-height:0;max-height:70vh;overflow:auto;background:#fff}

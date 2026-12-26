@@ -5,7 +5,7 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const pages = [
   'atunya-performance.html', 'bambino.html', 'bbn-international.html', 'campus-planner.html', 'daphne-lab.html',
-  'bryant.html', 'foresglobal.html', 'nashionista.html', 'dj-nito.html', 'downandout.html', 'esko-wheels.html', 'gymshark.html', 'lunaya.html', 'nonem.html', 'pornquebec.html',
+  'bryant.html', 'foresglobal.html', 'nashionista.html', 'myprefabhomes.html', 'dj-nito.html', 'downandout.html', 'esko-wheels.html', 'gymshark.html', 'lunaya.html', 'nonem.html', 'pornquebec.html',
   'prompttoinvoice.html', 'smartresume.html', 'snapscan-ai.html', 'therapy-legal.html', 'therapy-practice.html', 'wedding-photography.html'
 ];
 for (const page of pages) {
