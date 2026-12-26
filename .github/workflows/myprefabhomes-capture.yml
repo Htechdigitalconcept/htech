@@ -1,7 +1,7 @@
 name: Capture MyPrefabHomes live reference
 on:
   pull_request:
-    types: [opened]
+    types: [opened, synchronize]
 
 permissions:
   contents: write
@@ -26,9 +26,11 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/images/myprefabhomes/raw"
           node <<'NODE'
           const puppeteer = require('puppeteer');
+          const fs = require('fs');
           const path = require('path');
           const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
           const output = path.join(process.env.GITHUB_WORKSPACE, 'images', 'myprefabhomes', 'raw');
+          const errors = [];
           const pages = [
             ['01-home', 'https://myprefabhomes.com/'],
             ['02-products', 'https://myprefabhomes.com/products/'],
@@ -73,8 +75,22 @@ jobs:
                   const page = await browser.newPage();
                   await page.setViewport(viewport);
                   await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
-                  const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 120000 });
-                  if (!response || !response.ok()) throw new Error(`${device} ${suffix}: HTTP ${response && response.status()}`);
+                  let response;
+                  try {
+                    response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 120000 });
+                  } catch (error) {
+                    errors.push(`${device} ${suffix}: ${error.message}`);
+                    fs.writeFileSync(path.join(output, `${device}-${suffix}-error.txt`), error.stack || error.message);
+                    await page.close();
+                    continue;
+                  }
+                  if (!response || !response.ok()) {
+                    const message = `${device} ${suffix}: HTTP ${response && response.status()}`;
+                    errors.push(message);
+                    fs.writeFileSync(path.join(output, `${device}-${suffix}-error.txt`), message);
+                    await page.close();
+                    continue;
+                  }
                   await wait(5000);
                   await dismissOverlays(page);
                   await loadVisibleContent(page);
@@ -98,6 +114,7 @@ jobs:
                   await page.close();
                 }
               }
+              fs.writeFileSync(path.join(output, 'capture-errors.txt'), errors.join('\n') || 'No page errors');
             } finally {
               await browser.close();
             }
