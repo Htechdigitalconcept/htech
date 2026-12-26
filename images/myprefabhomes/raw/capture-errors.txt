@@ -1,10 +1,1 @@
-desktop 01-home: HTTP 403
-desktop 02-products: HTTP 403
-desktop 03-process: HTTP 403
-desktop 04-about: HTTP 403
-desktop 05-contact: HTTP 403
-mobile 01-home: HTTP 403
-mobile 02-products: HTTP 403
-mobile 03-process: HTTP 403
-mobile 04-about: HTTP 403
-mobile 05-contact: HTTP 403
+No page errors
