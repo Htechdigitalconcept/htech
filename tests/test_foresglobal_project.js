@@ -11,7 +11,7 @@ const card = cards.find((block) => block.includes('projects/foresglobal.html'));
 
 assert(card, 'Fores Global Infrastructure should be listed in the portfolio.');
 assert(card.includes('data-cat="design"'), 'Fores Global should sit with the website projects.');
-assert(card.includes('data-project-order="27"'), 'Fores Global should be the newest ordered portfolio project.');
+assert(card.includes('data-project-order="27"'), 'Fores Global should retain its ordered portfolio rank.');
 assert(card.includes('data-project-category-key="infrastructure"'), 'Fores Global should use an infrastructure taxonomy.');
 assert(card.includes('data-project-tags="website,wordpress,real-estate,infrastructure,construction,property,local-business"'), 'Fores Global should include WordPress and infrastructure related-project tags.');
 assert(card.includes('Freelance WordPress website'), 'The card should identify the freelance WordPress work.');
