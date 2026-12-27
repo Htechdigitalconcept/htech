@@ -1,0 +1,148 @@
+name: Capture Nella Délice live reference
+on:
+  pull_request:
+    types: [opened]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.ref }}
+      - name: Install browser tooling
+        run: |
+          mkdir -p "$RUNNER_TEMP/nelladelice-browser"
+          cd "$RUNNER_TEMP/nelladelice-browser"
+          npm init -y
+          npm install puppeteer@22.15.0
+          npx puppeteer browsers install chrome
+      - name: Capture ten live website screens
+        working-directory: ${{ runner.temp }}/nelladelice-browser
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/images/nelladelice/raw"
+          rm -f "$GITHUB_WORKSPACE/images/nelladelice/raw/"*
+          xvfb-run -a node <<'NODE'
+          const puppeteer = require('puppeteer');
+          const fs = require('fs');
+          const path = require('path');
+          const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+          const output = path.join(process.env.GITHUB_WORKSPACE, 'images', 'nelladelice', 'raw');
+          const errors = [];
+          const views = [
+            { suffix: '01-home', url: 'https://nelladelice.fr/' },
+            { suffix: '02-products', url: 'https://nelladelice.fr/#saveurs', target: '#saveurs' },
+            { suffix: '03-recipe', url: 'https://nelladelice.fr/', targetText: 'Une recette originale' },
+            { suffix: '04-professional', url: 'https://nelladelice.fr/', targetText: 'Seaux et toppings' },
+            { suffix: '05-news', url: 'https://nelladelice.fr/actualites' },
+          ];
+          async function dismissOverlays(page) {
+            await page.keyboard.press('Escape');
+            await page.evaluate(() => {
+              const controls = [...document.querySelectorAll('button, a, [role="button"]')];
+              const close = controls.find(el => {
+                const aria = (el.getAttribute('aria-label') || '').trim();
+                const text = (el.textContent || '').trim();
+                return /^(fermer|close|dismiss|×|accepter|tout accepter|accept|agree|got it)$/i.test(text) || /^(fermer|close|dismiss)$/i.test(aria);
+              });
+              if (close) close.click();
+            });
+          }
+          async function loadAndPosition(page, view) {
+            await page.evaluate(async (view) => {
+              const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+              const limit = Math.min(document.documentElement.scrollHeight, innerHeight * 14);
+              for (let y = 0; y < limit; y += Math.max(300, innerHeight * 0.75)) {
+                window.scrollTo(0, y);
+                await pause(140);
+              }
+              window.scrollTo(0, 0);
+              await pause(500);
+              let target = view.target ? document.querySelector(view.target) : null;
+              if (!target && view.targetText) {
+                target = [...document.querySelectorAll('h1, h2, h3, h4')].find(el =>
+                  (el.textContent || '').replace(/\s+/g, ' ').includes(view.targetText)
+                );
+              }
+              if (target) target.scrollIntoView({ block: 'start', behavior: 'auto' });
+              else window.scrollTo(0, 0);
+            }, view);
+            await wait(2500);
+            await page.addStyleTag({ content: 'html, body { scroll-behavior: auto !important; }' });
+          }
+          (async () => {
+            const browser = await puppeteer.launch({ headless: false, args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-blink-features=AutomationControlled'] });
+            try {
+              for (const [device, viewport] of Object.entries({
+                desktop: { width: 1440, height: 1000, deviceScaleFactor: 1 },
+                mobile: { width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true },
+              })) {
+                for (const view of views) {
+                  const page = await browser.newPage();
+                  await page.setUserAgent('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36');
+                  await page.setExtraHTTPHeaders({ 'Accept-Language': 'fr-FR,fr;q=0.9,en;q=0.8', 'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8' });
+                  await page.evaluateOnNewDocument(() => { Object.defineProperty(navigator, 'webdriver', { get: () => undefined }); });
+                  await page.setViewport(viewport);
+                  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+                  let response;
+                  try {
+                    response = await page.goto(view.url, { waitUntil: 'domcontentloaded', timeout: 120000 });
+                  } catch (error) {
+                    errors.push(`${device} ${view.suffix}: ${error.message}`);
+                    fs.writeFileSync(path.join(output, `${device}-${view.suffix}-error.txt`), error.stack || error.message);
+                    await page.close();
+                    continue;
+                  }
+                  if (!response || !response.ok()) {
+                    const message = `${device} ${view.suffix}: HTTP ${response && response.status()}`;
+                    errors.push(message);
+                    fs.writeFileSync(path.join(output, `${device}-${view.suffix}-error.txt`), message);
+                    await page.close();
+                    continue;
+                  }
+                  await wait(5000);
+                  await dismissOverlays(page);
+                  await loadAndPosition(page, view);
+                  const details = await page.evaluate(() => ({
+                    url: location.href,
+                    title: document.title,
+                    heading: (document.querySelector('h1') || {}).textContent || '',
+                    generator: (document.querySelector('meta[name="generator"]') || {}).content || '',
+                    framer: Boolean(document.querySelector('script[src*="framer"], [data-framer], meta[name="generator"][content*="Framer" i]')),
+                    width: innerWidth,
+                    height: innerHeight,
+                    scrollWidth: document.documentElement.scrollWidth,
+                    scrollHeight: document.documentElement.scrollHeight,
+                    scrollY: scrollY,
+                    images: document.images.length,
+                    text: (document.body.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 240),
+                  }));
+                  console.log(device, view.suffix, JSON.stringify(details));
+                  const file = path.join(output, `${device}-${view.suffix}.png`);
+                  await page.screenshot({ path: file, fullPage: false, type: 'png' });
+                  console.log('saved', file);
+                  await page.close();
+                }
+              }
+              fs.writeFileSync(path.join(output, 'capture-errors.txt'), errors.join('\n') || 'No page errors');
+            } finally {
+              await browser.close();
+            }
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+      - name: Commit captures to the current branch
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/nelladelice/raw
+          if git diff --cached --quiet; then
+            echo "No captures to commit"
+            exit 0
+          fi
+          git commit -m "Capture Nella Délice live website screens"
+          git push origin HEAD:arena/4f74e293-htech
