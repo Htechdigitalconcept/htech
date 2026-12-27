@@ -37,7 +37,7 @@ jobs:
             { suffix: '01-home', url: 'https://nelladelice.fr/' },
             { suffix: '02-products', url: 'https://nelladelice.fr/#saveurs', target: '#saveurs' },
             { suffix: '03-recipe', url: 'https://nelladelice.fr/', targetText: 'Une recette originale' },
-            { suffix: '04-professional', url: 'https://nelladelice.fr/', targetText: 'Seaux et toppings' },
+            { suffix: '04-professional', url: 'https://nelladelice.fr/', targetText: 'Côté pros.' },
             { suffix: '05-news', url: 'https://nelladelice.fr/actualites' },
           ];
           async function dismissOverlays(page) {
@@ -68,8 +68,19 @@ jobs:
                   (el.textContent || '').replace(/\s+/g, ' ').includes(view.targetText)
                 );
               }
+              if (!target && view.targetText) {
+                const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                let node;
+                while ((node = walker.nextNode())) {
+                  if ((node.nodeValue || '').replace(/\s+/g, ' ').includes(view.targetText)) {
+                    target = node.parentElement;
+                    break;
+                  }
+                }
+              }
               if (target) target.scrollIntoView({ block: 'start', behavior: 'auto' });
               else window.scrollTo(0, 0);
+              window.__captureTarget = target ? `${target.tagName}: ${(target.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100)}` : 'not found';
             }, view);
             await wait(2500);
             await page.addStyleTag({ content: 'html, body { scroll-behavior: auto !important; }' });
@@ -118,6 +129,7 @@ jobs:
                     scrollWidth: document.documentElement.scrollWidth,
                     scrollHeight: document.documentElement.scrollHeight,
                     scrollY: scrollY,
+                    captureTarget: window.__captureTarget || 'not recorded',
                     images: document.images.length,
                     text: (document.body.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 240),
                   }));
