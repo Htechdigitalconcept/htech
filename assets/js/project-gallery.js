@@ -175,9 +175,9 @@
       }
     };
     const openViewer = () => {
-      show(current);
       if (typeof dialog.showModal === 'function') dialog.showModal();
       else dialog.setAttribute('open', '');
+      show(current);
       close.focus();
     };
     const step = (delta) => show(current + delta);
