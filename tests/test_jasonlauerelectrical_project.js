@@ -12,7 +12,7 @@ const jasonCards = cards.filter((card) => card[0].includes('projects/jasonlauere
 assert.equal(jasonCards.length, 1, 'Jason Lauer Electrical should have exactly one portfolio card.');
 const card = jasonCards[0][0];
 assert(card.includes('data-cat="design"'), 'Jason Lauer Electrical should sit with the website projects.');
-assert(card.includes('data-project-order="31"'), 'Jason Lauer Electrical should be the newest ordered portfolio project.');
+assert(card.includes('data-project-order="31"'), 'Jason Lauer Electrical should retain portfolio order 31 after the newer E&M Roofing & Construction entry.');
 assert(card.includes('data-project-category-key="local-services"'), 'Jason Lauer Electrical should use local-services taxonomy.');
 assert(card.includes('data-project-tags="website,framer,local-services,electrical,cabot,pennsylvania,residential,commercial"'), 'Jason Lauer Electrical should include Framer and electrical related-project tags.');
 assert(card.includes('Framer website developer project'), 'The card should identify the Framer website-developer work.');
