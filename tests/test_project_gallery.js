@@ -35,6 +35,8 @@ assert.match(templateCss, /\.project-template__gallery img\{[^}]*width:100%;heig
 for (const behavior of ['showModal', 'ArrowLeft', 'ArrowRight', 'touchstart', 'touchend', 'aria-label', 'data-fullpage']) {
   assert.ok(js.includes(behavior), `shared gallery supports ${behavior}`);
 }
+const openViewerCode = js.slice(js.indexOf('const openViewer ='), js.indexOf('const step =', js.indexOf('const openViewer =')));
+assert(openViewerCode.indexOf('dialog.showModal()') < openViewerCode.indexOf('show(current)'), 'The fullscreen viewer should open before populating the selected image.');
 assert.match(js, /dialog\.addEventListener\('close'/, 'fullscreen close returns focus to the current image');
 assert.doesNotMatch(js, /\.scrollIntoView\(/, 'gallery should not scroll the page past the case-study intro on load');
 console.log('Shared project gallery regression checks passed.');

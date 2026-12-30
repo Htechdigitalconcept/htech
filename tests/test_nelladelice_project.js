@@ -11,7 +11,7 @@ const card = cards.find((block) => block.includes('projects/nelladelice.html'));
 
 assert(card, 'Nella Délice should be listed in the portfolio.');
 assert(card.includes('data-cat="design"'), 'Nella Délice should sit with the website projects.');
-assert(card.includes('data-project-order="30"'), 'Nella Délice should be the newest ordered portfolio project.');
+assert(card.includes('data-project-order="30"'), 'Nella Délice should retain portfolio order 30 after the newer Jason Lauer Electrical entry.');
 assert(card.includes('data-project-category-key="ecommerce"'), 'Nella Délice should use an e-commerce taxonomy.');
 assert(card.includes('data-project-tags="website,framer,ecommerce,food-and-beverage,hazelnut,pistachio,professional,delivery"'), 'Nella Délice should include Framer and food-related related-project tags.');
 assert(card.includes('Freelance Framer website'), 'The card should identify the freelance Framer website work.');
